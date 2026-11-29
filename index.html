@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>FAMI – The Family Tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Catamaran:wght@400;600;700&family=Hind+Madurai:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--bg:#fff6e5;--sf:#fffdf8;--tx:#2b1d12;--mu:#7a6552;--pr:#b3261e;--ac:#0f766e;--gd:#e8a317;--bd:#ecd9bd;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d1510;--sf:#2a1f17;--tx:#f7ead6;--mu:#c3ad92;--pr:#ff7b6e;--ac:#4fd1c5;--gd:#f2bd4b;--bd:#4a3829;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1d1510;--sf:#2a1f17;--tx:#f7ead6;--mu:#c3ad92;--pr:#ff7b6e;--ac:#4fd1c5;--gd:#f2bd4b;--bd:#4a3829;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,'Noto Sans Tamil',sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+[hidden]{display:none!important}button,input,select,textarea{font:inherit;color:var(--tx)}
+button{background:var(--pr);color:#fff;border:0;border-radius:10px;padding:7px 12px;cursor:pointer;white-space:nowrap}button:disabled{opacity:.4}
+button.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}button.alt{background:var(--ac);color:#062}button.big{padding:13px 22px;font-size:17px;border-radius:14px}
+input,select,textarea{background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:7px;width:100%;box-sizing:border-box}label{display:block;margin:8px 0;font-size:13px;color:var(--mu)}
+#home{height:100%;overflow:auto}.hero{text-align:center;padding:36px 16px 24px;position:relative;background:radial-gradient(circle at 50% 0,rgba(232,163,23,.35),transparent 60%),repeating-radial-gradient(circle at 20px 20px,rgba(179,38,30,.08) 0 3px,transparent 3px 40px)}
+.logo{font-size:72px;animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-10px) rotate(4deg)}}
+h1{font-size:54px;margin:0;letter-spacing:8px;color:var(--pr)}h2{margin:0 0 6px;color:var(--ac)}.tag{font-weight:600;color:var(--gd)}.intro{max-width:560px;margin:8px auto 18px;color:var(--mu)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}.deco{position:absolute;font-size:30px;animation:fl 5s infinite}
+#trees{max-width:640px;margin:0 auto;padding:12px}.tc{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:12px;margin:8px 0}
+#ws{position:relative;height:100%}#bar{display:flex;gap:6px;align-items:center;padding:7px 8px;overflow-x:auto;background:var(--sf);border-bottom:2px solid var(--gd);height:50px;box-sizing:border-box}#bar>*{flex:none}#bar input{width:140px}
+#stage{position:absolute;inset:50px 0 0 0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(var(--bd) 1.5px,transparent 1.5px) 0 0/28px 28px}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+.card{position:absolute;width:132px;height:118px;box-sizing:border-box;border:3px solid #8b5cf6;border-radius:20px;background:var(--sf);text-align:center;padding:6px 4px;overflow:hidden;cursor:grab;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.gM{border-color:#3b82f6}.gF{border-color:#ec4899}.av{width:52px;height:52px;margin:0 auto 3px;border-radius:50%;background:var(--bd);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
+.nm{font-weight:700;font-size:13px;line-height:1.15;max-height:30px;overflow:hidden}.card small{color:var(--mu);font-size:11px}
+.fam{box-shadow:0 0 0 4px rgba(15,157,138,.5)}.foc{box-shadow:0 0 0 5px var(--ac)}.hit{background:#fde68a;color:#222}.onp{box-shadow:0 0 0 5px #f59e0b}
+.sel{box-shadow:0 0 0 5px var(--gd),0 0 18px var(--gd);transform:scale(1.05)}.sel::after{content:"✓";position:absolute;top:2px;right:6px;color:#fff;background:var(--gd);border-radius:50%;width:18px;height:18px;font-size:12px;line-height:18px}
+#seltb{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:var(--sf);border:2px solid var(--gd);border-radius:16px;padding:8px 10px;z-index:5;box-shadow:0 4px 16px rgba(0,0,0,.3);flex-wrap:wrap;justify-content:center;max-width:96%}
+#panel{position:absolute;right:0;top:50px;bottom:0;width:min(390px,100%);background:var(--sf);border-left:2px solid var(--gd);z-index:6;display:flex;flex-direction:column}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--bd);font-size:17px}.pb{padding:10px 12px;overflow:auto;flex:1}
+@media(max-width:700px){#panel{top:auto;height:62%;width:100%;border-left:0;border-top:2px solid var(--gd);border-radius:18px 18px 0 0}}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:flex;align-items:center;justify-content:center;padding:12px}.box{background:var(--sf);border-radius:18px;padding:16px;width:min(460px,100%);max-height:90%;overflow:auto}
+.mu{color:var(--mu)}.err{color:var(--pr)}.ok{color:var(--ac)}.warn{background:#fef3c7;color:#7c2d12;padding:6px;border-radius:8px}
+.rc{border:1px solid var(--bd);border-radius:14px;padding:10px;margin:8px 0}.pth{border-top:1px dashed var(--bd);margin-top:6px;padding-top:6px}.pth small,.rc small{display:block;color:var(--mu)}
+.er{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--bd);padding:6px 0;align-items:center}.er select{width:auto}.thumb{width:70px;height:70px;border-radius:50%;object-fit:cover}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 14px;border-radius:12px;z-index:90;max-width:90%}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--bd);padding:4px;vertical-align:top;font-size:13px}
+body{font-family:'Poppins','Noto Sans Tamil','Catamaran','Hind Madurai',system-ui,sans-serif;font-size:16px;line-height:1.5;background:linear-gradient(135deg,#efe7ff 0%,#dff1ff 45%,#ffe6ee 100%) fixed}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:linear-gradient(135deg,#251d45 0%,#142c3f 55%,#33203a 100%) fixed}}
+:root[data-theme=dark] body{background:linear-gradient(135deg,#251d45 0%,#142c3f 55%,#33203a 100%) fixed}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 10% 15%,rgba(167,139,250,.35),transparent 28%),radial-gradient(circle at 90% 10%,rgba(45,212,191,.28),transparent 26%),radial-gradient(circle at 85% 90%,rgba(251,146,60,.25),transparent 30%),radial-gradient(circle at 8% 88%,rgba(244,114,182,.28),transparent 26%)}
+.hero{background:radial-gradient(circle at 50% 0,rgba(251,191,36,.3),transparent 55%)}h1{background:linear-gradient(135deg,#7c3aed,#db2777,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bar,#panel,.box,.tc,#seltb{background:color-mix(in srgb,var(--sf) 84%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tc,.box,.rc{border-radius:22px;box-shadow:0 8px 28px rgba(124,58,237,.12)}.tc{transition:transform .2s,box-shadow .2s}.tc:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(124,58,237,.2)}
+button{background:linear-gradient(135deg,#7c3aed,#db2777);font-size:15px;min-height:40px;box-shadow:0 3px 10px rgba(124,58,237,.3);transition:transform .12s,box-shadow .2s,filter .2s}button:hover{filter:brightness(1.07)}button:active{transform:scale(.95)}
+button.alt{background:linear-gradient(135deg,#0e7490,#0d9488);color:#fff}button.ghost{background:color-mix(in srgb,var(--sf) 70%,transparent);box-shadow:none;border:1px solid var(--bd);color:var(--tx)}
+input,select,textarea{font-size:16px;padding:11px 12px;border-radius:14px;transition:border-color .2s,box-shadow .2s}input:focus,select:focus,textarea:focus{outline:0;border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+#rs option{padding:10px;border-radius:10px;font-size:16px}#ra,#rs{border-radius:16px}label{font-size:14px}h3{font-size:22px;margin:0 0 8px}.pb h4{font-size:20px;margin:14px 0 6px}
+.c-imm{--c:#3b82f6}.c-pat{--c:#8b5cf6}.c-mat{--c:#14b8a6}.c-mar{--c:#fb923c}.c-gp{--c:#eab308}.c-cus{--c:#34d399}.c-ext{--c:#ec4899}.c-ado{--c:#6366f1}
+.bd{--c:#8b5cf6;display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;margin:2px 4px 2px 0;background:color-mix(in srgb,var(--c) 22%,var(--sf));border:1px solid var(--c);color:var(--tx)}
+.res{--c:#3b82f6;border-radius:24px;padding:18px;margin:14px 0;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 22%,var(--sf)),var(--sf));border:1px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 12px 32px color-mix(in srgb,var(--c) 22%,transparent);animation:rv .45s ease both}
+@keyframes rv{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.tam{display:block;font-size:30px;font-weight:700;line-height:1.4;margin:2px 0}.enn{font-size:18px;font-weight:600;margin-bottom:6px}
+.facts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:12px 0}.facts>div{background:color-mix(in srgb,var(--sf) 78%,transparent);border-radius:14px;padding:9px 11px;font-size:15px}.facts small{display:block;color:var(--mu);font-size:13px}
+details.pt{border-top:1px dashed var(--bd);padding:8px 0;font-size:16px}details>summary{cursor:pointer;font-weight:600}.chain{font-size:16px;line-height:2;margin:6px 0}
+.spin{width:40px;height:40px;border-radius:50%;border:4px solid var(--bd);border-top-color:#8b5cf6;margin:22px auto;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.pk{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;margin:8px 0;cursor:pointer;min-height:68px;background:linear-gradient(135deg,color-mix(in srgb,#8b5cf6 16%,var(--sf)),color-mix(in srgb,#2dd4bf 16%,var(--sf)));border:2px solid transparent;transition:transform .15s,box-shadow .2s,border-color .2s}
+.pk:hover,.pk:focus{transform:translateY(-2px);box-shadow:0 10px 22px rgba(124,58,237,.25);outline:0}.pk.on{border-color:#8b5cf6}.pk b{font-size:17px;display:block}.pk small{font-size:13px;color:var(--mu)}
+.avt{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;background:linear-gradient(135deg,#8b5cf6,#ec4899);overflow:hidden}.avt img{width:100%;height:100%;object-fit:cover}
+#pl{animation:rv .25s both;max-height:46vh;overflow:auto;border-radius:18px;border:1px solid var(--bd);padding:8px;margin:6px 0}.pi{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;cursor:pointer;min-height:52px;flex-wrap:wrap}.pi:hover{background:color-mix(in srgb,#8b5cf6 16%,transparent)}.pi .bd{margin-left:auto}
+.dc{--c:#3b82f6;border-radius:18px;margin:9px 0;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,var(--sf)),var(--sf));transition:box-shadow .2s}.dc[open]{box-shadow:0 8px 22px color-mix(in srgb,var(--c) 25%,transparent)}
+.dc summary{padding:12px 14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;list-style:none;cursor:pointer}.dc .tam{font-size:24px;margin:0}.dc .en{font-size:15px;color:var(--mu)}.db{padding:4px 14px 14px;font-size:15px;animation:rv .25s both}.db div{margin:5px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{background:color-mix(in srgb,var(--sf) 80%,transparent);border:1px solid var(--bd);color:var(--tx);padding:6px 12px;min-height:36px;font-size:14px;box-shadow:none}.chips button.on{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-color:transparent}
+.box.wide{width:min(780px,100%)}.warn{font-size:15px}.res p{font-size:15px}
+</style></head><body>
+<div id="auth" hidden><div class="hero"><div class="logo">🌳</div><h1>FAMI</h1><p class="tag">Sign in to your family trees</p><div class="box" style="margin:0 auto;text-align:left"><h3 id="at"></h3><label>ID (letters, numbers . _ -)<input id="au" autocomplete="username" maxlength="30" autocapitalize="none"></label><label>Password (min 6 characters)<input id="ap" type="password"></label><label id="al2" hidden>Confirm password<input id="ap2" type="password" autocomplete="new-password"></label><label style="display:flex;gap:6px;align-items:center"><input id="ak" type="checkbox" style="width:auto"> Keep me signed in on this device</label><div id="ae" class="err"></div><div class="row"><button id="ab" data-act="authGo"></button><button class="ghost" id="as" data-act="authSw"></button></div><p class="mu" style="font-size:12px">Accounts and trees are stored on this device only. Use Backup / Restore to move them to another device. A forgotten password cannot be recovered.</p></div></div></div>
+<div id="home" hidden><div class="hero"><span class="deco" style="left:8%;top:30px">🪔</span><span class="deco" style="right:9%;top:60px">🌺</span><span class="deco" style="left:14%;bottom:40px">🌿</span>
+<div class="logo">🌳</div><h1>FAMI</h1><h2 data-i="title"></h2><p class="tag" data-i="tag"></p><p class="intro" data-i="intro"></p>
+<div class="row"><button class="big" data-act="newTree" data-i="create"></button><button class="big alt" data-act="contTree" data-i="cont"></button><button class="ghost" data-act="lang">தமிழ் / EN</button></div><div class="row" style="margin-top:10px"><button class="ghost" data-act="backup">⬇ Backup</button><button class="ghost" data-act="restore">⬆ Restore</button><button class="ghost" data-act="logout">Sign out (<span id="who"></span>)</button></div></div><div id="trees"></div></div>
+<div id="ws" hidden><div id="bar"><button class="ghost" data-act="home">←</button><b id="tn"></b><input id="q" placeholder="🔎 Search / தேடு">
+<button data-act="add" data-i="add"></button><button class="alt" data-act="con" data-i="con"></button><button class="alt" data-act="find" data-i="find"></button><button class="ghost" id="bsel" data-act="selMode" data-i="sel"></button><button class="ghost" data-act="man" data-i="man"></button><button class="ghost" data-act="dic" data-i="dic"></button><button class="ghost" data-act="arr" data-i="arr"></button><button class="ghost" data-act="undo">↶</button><button class="ghost" data-act="redo">↷</button><button class="ghost" data-act="zo">－</button><button class="ghost" data-act="zi">＋</button><button class="ghost" data-act="fit" data-i="fit"></button><button class="ghost" data-act="exp" data-i="exp"></button><button class="ghost" data-act="lang">தமிழ்/EN</button></div>
+<div id="stage"><div id="world"><svg id="lines" width="1" height="1" style="position:absolute;left:0;top:0;overflow:visible"></svg><div id="cards"></div></div></div><div id="seltb" hidden></div><aside id="panel" hidden></aside></div>
+<div id="modal" hidden><div class="box" id="mbox"></div></div><div id="toast" hidden></div>
+<script>
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-3);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='en';const I={title:['The Family Tree','குடும்ப மரம்'],tag:['Discover Your Roots. Connect Your Generations. Preserve Your Bonds.','உங்கள் வேர்களைக் கண்டறியுங்கள். தலைமுறைகளை இணையுங்கள். உறவுகளைப் பாதுகாருங்கள்.'],
+intro:['Build family trees person by person, link relatives, and let FAMI work out every other relationship in Tamil and English.','உறவுகளை இணைத்தால் மற்ற அனைத்து உறவுகளையும் தமிழிலும் ஆங்கிலத்திலும் FAMI கணக்கிடும்.'],
+create:['🌱 Create Family Tree','🌱 புதிய குடும்ப மரம்'],cont:['Continue Family Tree','தொடரவும்'],add:['＋ Add Person','＋ நபர்'],con:['🔗 Connect People','🔗 இணை'],find:['🔍 Find Relationship','🔍 உறவு காண்'],sel:['☑ Select','☑ தேர்வு'],man:['⚙ Connections','⚙ இணைப்புகள்'],dic:['📖 Dictionary','📖 அகராதி'],arr:['⇅ Arrange','⇅ வரிசை'],fit:['Fit','பொருத்து'],exp:['🖼 Export PNG','🖼 PNG']};
+function applyLang(){document.querySelectorAll('[data-i]').forEach(e=>e.textContent=I[e.dataset.i][+(lang=='ta')])}
+let DB={trees:[]},T=null,gc=null,sel=new Set(),selMode=false,focus=null,hl=[],hist=[],fut=[],V={x:60,y:60,k:1},mcb=null,curPhoto='',editId=null,pend=[];
+let CU=null;const sk=()=>'fami_d_'+CU,sid=s=>String(s??'').replace(/[^\w-]/g,'').slice(0,40);
+function norm(d){d.trees=(d.trees||[]).map(t=>({...t,id:sid(t.id)||uid(),name:String(t.name||'Tree').slice(0,60),edges:(t.edges||[]).filter(e=>e&&['P','S','B'].includes(e.t)).map(e=>({...e,id:sid(e.id)||uid(),a:sid(e.a),b:sid(e.b),el:e.el?sid(e.el):'',k:['bio','adopt','step'].includes(e.k)?e.k:'bio'})),people:(t.people||[]).filter(p=>p&&p.id).map(p=>({gender:'O',name:'',dob:'',notes:'',x:0,y:0,...p,id:sid(p.id),gender:['M','F'].includes(p.gender)?p.gender:'O',x:+p.x||0,y:+p.y||0,photo:/^data:image\//.test(p.photo||'')?p.photo:''}))}));return d}
+function save(){if(!CU)return;try{localStorage[sk()]=JSON.stringify(DB)}catch(e){toast('Could not save (storage full or blocked)')}}
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)}
+const P=id=>graph().pm.get(id),nm=id=>(P(id)?.name)||'Unnamed';
+const snap=()=>({p:T.people.map(p=>({...p})),e:T.edges.map(e=>({...e}))});
+function persist(){gc=null;T.view=V;DB.last=T.id;save()}
+function commit(fn){hist.push(snap());if(hist.length>100)hist.shift();fut=[];fn();persist();render()}
+function restore(s){T.people=s.p;T.edges=s.e;sel=new Set([...sel].filter(i=>T.people.some(p=>p.id==i)));persist();render()}
+/* ---------- graph & relationship engine ---------- */
+function graph(){if(gc)return gc;const pm=new Map(T.people.map(p=>[p.id,p])),adj=new Map(T.people.map(p=>[p.id,[]])),kids=new Map(),sib=new Map(),gt=(p,m,f,o)=>p.gender=='M'?m:p.gender=='F'?f:o;
+for(const e of T.edges){const a=pm.get(e.a),b=pm.get(e.b);if(!a||!b)continue;
+if(e.t=='P'){adj.get(e.b).push({to:e.a,tk:gt(a,'F','M','p'),k:e.k});adj.get(e.a).push({to:e.b,tk:gt(b,'S','D','c'),k:e.k});if(e.k!='step'){if(!kids.has(e.a))kids.set(e.a,[]);kids.get(e.a).push(e.b)}}
+else if(e.t=='S'){adj.get(e.a).push({to:e.b,tk:gt(b,'H','W','s')});adj.get(e.b).push({to:e.a,tk:gt(a,'H','W','s')})}
+else sib.set(e.a<e.b?e.a+'|'+e.b:e.b+'|'+e.a,e.el||'')}
+for(const ch of kids.values())for(let i=0;i<ch.length;i++)for(let j=i+1;j<ch.length;j++){const k=ch[i]<ch[j]?ch[i]+'|'+ch[j]:ch[j]+'|'+ch[i];if(!sib.has(k))sib.set(k,'')}
+for(const[k,el]of sib){const[u,v]=k.split('|'),U=pm.get(u),W=pm.get(v);if(!U||!W)continue;const eld=(U.dob&&W.dob&&U.dob!==W.dob)?(U.dob<W.dob?u:v):el;
+const tk=(Y,x,y)=>gt(Y,'B','Z','b')+(eld===y?'e':eld===x?'y':'?');adj.get(u).push({to:v,tk:tk(W,u,v),k:'sib'});adj.get(v).push({to:u,tk:tk(U,v,u),k:'sib'})}
+return gc={pm,adj,sib}}
+function paths(a,b,max=6){const g=graph(),d=new Map([[a,0]]),pr=new Map([[a,[]]]);let fr=[a];
+while(fr.length&&!d.has(b)&&d.get(fr[0])<9){const nx=[];for(const u of fr)for(const ed of g.adj.get(u)){const w=ed.to;if(!d.has(w)){d.set(w,d.get(u)+1);pr.set(w,[]);nx.push(w)}if(d.get(w)==d.get(u)+1)pr.get(w).push({u,ed})}fr=nx}
+if(!d.has(b))return[];const out=[];(function rec(n,acc){if(out.length>=max)return;if(n===a){out.push(acc);return}for(const{u,ed}of pr.get(n))rec(u,[{from:u,...ed},...acc])})(b,[]);return out}
+const EW={F:'Father’s',M:'Mother’s',S:'Son’s',D:'Daughter’s',H:'Husband’s',W:'Wife’s',Be:'Elder Brother’s',By:'Younger Brother’s',Ze:'Elder Sister’s',Zy:'Younger Sister’s','B?':'Brother’s','Z?':'Sister’s',p:'Parent’s',c:'Child’s',s:'Spouse’s',be:'Elder Sibling’s',by:'Younger Sibling’s','b?':'Sibling’s'};
+const TA={F:'அப்பா',M:'அம்மா',S:'மகன்',D:'மகள்',H:'கணவர்',W:'மனைவி',Be:'அண்ணன்',By:'தம்பி',Ze:'அக்கா',Zy:'தங்கை','B?':'அண்ணன்/தம்பி','Z?':'அக்கா/தங்கை',p:'பெற்றோர்',c:'பிள்ளை',s:'துணை',be:'மூத்த உடன்பிறப்பு',by:'இளைய உடன்பிறப்பு','b?':'உடன்பிறப்பு'};
+const lit=p=>p.map(s=>EW[s.tk]).join(' ').replace(/’s$/,''),lab=s=>EW[s.tk].replace(/’s$/,'').toLowerCase();
+const D={F:['அப்பா / தந்தை','Father'],M:['அம்மா / தாய்','Mother'],S:['மகன்','Son'],D:['மகள்','Daughter'],H:['கணவர்','Husband'],W:['மனைவி','Wife'],
+Be:['அண்ணன்','Elder Brother'],By:['தம்பி','Younger Brother'],Ze:['அக்கா','Elder Sister'],Zy:['தங்கை','Younger Sister'],'B?':['அண்ணன் / தம்பி','Brother (order unknown)'],'Z?':['அக்கா / தங்கை','Sister (order unknown)'],
+FF:['தாத்தா','Paternal Grandfather','அப்பா வழி: ஐயா, அப்பப்பா'],FM:['பாட்டி','Paternal Grandmother','ஆச்சி, அப்பத்தா'],MF:['தாத்தா','Maternal Grandfather','அம்மா வழி: தாத்தா, அம்மாப்பா'],MM:['பாட்டி','Maternal Grandmother','ஆயா, ஆச்சி'],
+SS:['பேரன்','Grandson (son’s son)'],DS:['பேரன்','Grandson (daughter’s son)'],SD:['பேத்தி','Granddaughter (son’s daughter)'],DD:['பேத்தி','Granddaughter (daughter’s daughter)'],
+FBe:['பெரியப்பா','Father’s Elder Brother','பெரிய அப்பா'],FBy:['சித்தப்பா','Father’s Younger Brother','சித்தாப்பா, சின்னப்பா, சித்தையா'],'FB?':['பெரியப்பா / சித்தப்பா','Father’s Brother (order unknown)'],FZ:['அத்தை','Father’s Sister','அத்தாச்சி'],MB:['மாமா','Mother’s Brother','மாமன்'],
+MZe:['பெரியம்மா','Mother’s Elder Sister'],MZy:['சின்னம்மா','Mother’s Younger Sister','சித்தி'],'MZ?':['பெரியம்மா / சின்னம்மா','Mother’s Sister (order unknown)'],
+FBeW:['பெரியம்மா','Father’s Elder Brother’s Wife'],FByW:['சித்தி / சின்னம்மா','Father’s Younger Brother’s Wife'],FBW:['பெரியம்மா / சித்தி','Father’s Brother’s Wife'],FZH:['மாமா','Father’s Sister’s Husband'],MBW:['மாமி / அத்தை','Mother’s Brother’s Wife'],MZeH:['பெரியப்பா','Mother’s Elder Sister’s Husband'],MZyH:['சித்தப்பா','Mother’s Younger Sister’s Husband'],MZH:['பெரியப்பா / சித்தப்பா','Mother’s Sister’s Husband'],
+BS:['அண்ணன் / தம்பி மகன்','Brother’s Son (Nephew)'],BD:['அண்ணன் / தம்பி மகள்','Brother’s Daughter (Niece)'],ZS:['மருமகன்','Sister’s Son (Nephew)'],ZD:['மருமகள்','Sister’s Daughter (Niece)'],
+SW:['மருமகள்','Son’s Wife (Daughter-in-law)'],DH:['மருமகன்','Daughter’s Husband (Son-in-law)'],WF:['மாமனார்','Wife’s Father (Father-in-law)'],HF:['மாமனார்','Husband’s Father (Father-in-law)'],WM:['மாமியார்','Wife’s Mother (Mother-in-law)'],HM:['மாமியார்','Husband’s Mother (Mother-in-law)'],
+SWF:['சம்பந்தி','Son’s Wife’s Father (Co-parent-in-law)'],SWM:['சம்பந்தி','Son’s Wife’s Mother (Co-parent-in-law)'],DHF:['சம்பந்தி','Daughter’s Husband’s Father (Co-parent-in-law)'],DHM:['சம்பந்தி','Daughter’s Husband’s Mother (Co-parent-in-law)'],
+BeW:['அண்ணி','Elder Brother’s Wife (Sister-in-law)'],ByW:['தம்பி மனைவி','Younger Brother’s Wife (Sister-in-law)'],BW:['அண்ணி / தம்பி மனைவி','Brother’s Wife (Sister-in-law)'],ZeH:['அத்தான்','Elder Sister’s Husband (Brother-in-law)'],ZyH:['மச்சான்','Younger Sister’s Husband (Brother-in-law)'],ZH:['அத்தான் / மச்சான்','Sister’s Husband (Brother-in-law)'],
+HBe:['மைத்துனர்','Husband’s Elder Brother (Brother-in-law)'],HBy:['கொழுந்தன்','Husband’s Younger Brother (Brother-in-law)'],HB:['மைத்துனர் / கொழுந்தன்','Husband’s Brother (Brother-in-law)'],HZ:['நாத்தனார்','Husband’s Sister (Sister-in-law)'],WB:['மச்சான் / மைத்துனன்','Wife’s Brother (Brother-in-law)'],WZ:['மச்சினி / மைத்துனி','Wife’s Sister (Sister-in-law)'],
+FBS:['அண்ணன் / தம்பி','Paternal Cousin (father’s brother’s son)','',['அண்ணன்','தம்பி']],FBD:['அக்கா / தங்கை','Paternal Cousin (father’s brother’s daughter)','',['அக்கா','தங்கை']],MZS:['அண்ணன் / தம்பி','Maternal Cousin (mother’s sister’s son)','',['அண்ணன்','தம்பி']],MZD:['அக்கா / தங்கை','Maternal Cousin (mother’s sister’s daughter)','',['அக்கா','தங்கை']],
+FZS:['அத்தை மகன்','Father’s Sister’s Son (Cross Cousin)','மச்சான், அத்தான்'],FZD:['அத்தை மகள்','Father’s Sister’s Daughter (Cross Cousin)','மச்சினி, அத்தாச்சி'],MBS:['மாமன் மகன்','Mother’s Brother’s Son (Cross Cousin)','மச்சான், அத்தான்'],MBD:['மாமன் மகள்','Mother’s Brother’s Daughter (Cross Cousin)','மச்சினி, முறைப்பெண்'],
+FFF:['கொள்ளுத் தாத்தா','Great-Grandfather'],FFM:['கொள்ளுப் பாட்டி','Great-Grandmother']};
+for(const g of['FF','FM','MF','MM']){D[g+'Be']=['பெரிய தாத்தா','Great-Uncle (grandparent’s elder brother)'];D[g+'By']=['சின்ன தாத்தா','Great-Uncle (grandparent’s younger brother)'];D[g+'B?']=['பெரிய / சின்ன தாத்தா','Great-Uncle'];for(const o of'ey?')D[g+'Z'+o]=['பாட்டி (அத்தைப் பாட்டி)','Great-Aunt']}
+function gen(c,cs){let m;const N=['','First','Second','Third','Fourth','Fifth'],NT=['','முதல்','இரண்டாம்','மூன்றாம்','நான்காம்','ஐந்தாம்'];
+if(/^[FM]{3,4}$/.test(c)){const f=c.at(-1)=='F',n=c.length;return[(n==3?'கொள்ளு':'எள்ளு')+(f?'த் தாத்தா':'ப் பாட்டி'),(n==3?'Great-':'Great-Great-')+(f?'Grandfather':'Grandmother')]}
+if(/^[SD]{3,4}$/.test(c)){const s=c.at(-1)=='S',n=c.length;return[(n==3?'கொள்ளு':'எள்ளு')+'ப் '+(s?'பேரன்':'பேத்தி'),(n==3?'Great-':'Great-Great-')+(s?'Grandson':'Granddaughter')]}
+if(m=cs.match(/^([FM]*)([BZ])([SD]*)$/)){const u=m[1].length,d=m[3].length,k=Math.min(u,d),r=Math.abs(u-d);
+if(k>=1&&k<6)return[NT[k]+' தலைமுறை உறவினர்'+(r?` (${r} தலைமுறை வேறுபாடு)`:''),N[k]+' Cousin'+(r?` ${r==1?'once':r==2?'twice':r+' times'} removed`:'')];
+if(u==0&&d>=2)return[m[3].at(-1)=='S'?'பேரன் முறை':'பேத்தி முறை','Great-'.repeat(d-2)+'Grand-'+(m[3].at(-1)=='S'?'nephew':'niece')];
+if(d==0&&u>=3)return[m[2]=='B'?'தாத்தா முறை':'பாட்டி முறை','Great-'.repeat(u-1)+(m[2]=='B'?'Uncle':'Aunt')]}return null}
+const agecmp=(A,B)=>A.dob&&B.dob&&A.dob!==B.dob?(B.dob<A.dob?1:-1):0;
+function term(p,A,B){const c=p.map(s=>s.tk).join(''),cs=c.replace(/[ey?]/g,''),r=D[c]||D[cs]||gen(c,cs);let ta,en,alt='',ag;
+if(r){[ta,en,alt='',ag]=r;if(ag){const o=agecmp(A,B);ta=o>0?ag[0]:o<0?ag[1]:ta}}else{ta=p.map(s=>TA[s.tk]).join(' → ');en=lit(p);alt='(descriptive – no single traditional term)'}
+if(p.length==1&&p[0].k&&p[0].k!='bio'&&p[0].k!='sib'){const o={F:['மாற்றாந்தந்தை','Step-Father'],M:['மாற்றாந்தாய் / சித்தி','Step-Mother'],S:['மாற்று மகன்','Step-Son'],D:['மாற்று மகள்','Step-Daughter']},q={F:['வளர்ப்புத் தந்தை','Adoptive Father'],M:['வளர்ப்புத் தாய்','Adoptive Mother'],S:['தத்து மகன்','Adoptive Son'],D:['தத்து மகள்','Adoptive Daughter']},z=(p[0].k=='step'?o:q)[c];if(z)[ta,en]=z}
+else if(p.some(s=>s.k=='step'||s.k=='adopt'))alt+=' (path includes an adoptive/step link)';return{ta,en,alt,lit:lit(p),p}}
+/* calc redefined in v2 below */
+const pathStr=(X,p)=>esc(X.name||'Unnamed')+p.map(s=>` → ${esc(nm(s.to))} <i>(${lab(s)})</i>`).join('');
+function side(X,Y,rs){const u=new Set(rs.map(r=>r.ta+'|'+r.en)),list=u.size>1?rs:rs.slice(0,1);
+return`<div class="rc"><div class="mu">${esc(Y.name||'Unnamed')} is ${esc(X.name||'Unnamed')}’s…</div>${u.size>1?'<p class="warn">⚠ Conflicting connections: different paths give different relationships. Please verify the links in Connections.</p>':''}`+
+list.map(r=>`<div class="pth"><div style="font-size:18px">தமிழ்: <b>${esc(r.ta)}</b></div><div>English: <b>${esc(r.en)}</b></div>${r.alt?`<small>Also: ${esc(r.alt)}</small>`:''}<small>Literal: ${esc(r.lit)}</small><small>Path: ${pathStr(X,r.p)}</small></div>`).join('')+(u.size==1&&rs.length>1?`<small>${rs.length} equivalent paths found.</small>`:'')+'</div>'}
+function relHTML(a,b){if(a===b)return'<p>Same person.</p>';const r1=calc(a,b);if(!r1)return'<p class="err">Relationship cannot be determined from available connections.</p>';hl=[a,...r1[0].p.map(s=>s.to)];return side(P(a),P(b),r1)+side(P(b),P(a),calc(b,a)||r1)}
+/* ---------- validation ---------- */
+function validate(e,ex){const E=T.edges.filter(x=>x.id!==ex),A=P(e.a),B=P(e.b);if(!A||!B)return'Person not found';if(e.a===e.b)return'A person cannot be connected to themselves.';
+const par=id=>E.filter(x=>x.t=='P'&&x.b===id),up=id=>{const s=new Set(),q=[id];while(q.length){const u=q.pop();for(const x of par(u))if(!s.has(x.a)){s.add(x.a);q.push(x.a)}}return s},ps=id=>new Set(par(id).filter(x=>x.k!='step').map(x=>x.a));
+const shared=[...ps(e.a)].some(i=>ps(e.b).has(i)),rel=E.some(x=>(x.a===e.a&&x.b===e.b)||(x.a===e.b&&x.b===e.a)),N=nm(e.a),M=nm(e.b);
+if(e.t=='P'){if(E.some(x=>x.t=='P'&&x.a===e.a&&x.b===e.b))return`Duplicate: ${N} is already a parent of ${M}.`;if(E.some(x=>x.t=='P'&&x.a===e.b&&x.b===e.a))return`Contradiction: ${M} is already recorded as the parent of ${N}.`;
+if(up(e.a).has(e.b))return`Circular: ${M} is an ancestor of ${N}, so ${M} cannot be their child.`;if(rel)return`Contradiction: ${N} and ${M} are already connected as spouses/siblings.`;if(shared)return`Contradiction: ${N} and ${M} are siblings (shared parent).`;
+if(e.k=='bio'&&(A.gender=='M'||A.gender=='F')&&par(e.b).some(x=>x.k=='bio'&&P(x.a).gender===A.gender))return`${M} already has a biological ${A.gender=='M'?'father':'mother'}.`;if(A.dob&&B.dob&&A.dob>=B.dob)return`A parent (${N}) must be born before the child (${M}).`}
+else if(e.t=='S'){if(rel)return`Duplicate/contradiction: ${N} and ${M} are already directly connected.`;if(shared||up(e.a).has(e.b)||up(e.b).has(e.a))return`Contradiction: ${N} and ${M} are blood relatives (siblings/ancestor).`}
+else{if(rel)return`Duplicate/contradiction: ${N} and ${M} are already directly connected.`;if(shared)return`${N} and ${M} are already siblings through shared parents.`;if(up(e.a).has(e.b)||up(e.b).has(e.a))return`Contradiction: one is an ancestor of the other.`;
+if(e.el&&A.dob&&B.dob){const el=P(e.el),o=e.el===e.a?B:A;if(el.dob>o.dob)return'Birth dates contradict the elder/younger order.'}}return null}
+/* ---------- relation catalogue ---------- */
+const R=[['Father of','P','M'],['Mother of','P','F'],['Parent of (father/mother by gender)','P',''],['Son of','C','M'],['Daughter of','C','F'],['Child of (son/daughter by gender)','C',''],['Husband of','S','M'],['Wife of','S','F'],['Spouse of','S',''],
+['Elder brother of','B','M','a'],['Younger brother of','B','M','b'],['Elder sister of','B','F','a'],['Younger sister of','B','F','b'],['Elder sibling of','B','','a'],['Younger sibling of','B','','b'],['Brother of (order unknown)','B','M',''],['Sister of (order unknown)','B','F',''],['Sibling of (order unknown)','B','','']];
+const KN={bio:'biological',adopt:'adoptive',step:'step'};
+/* ---------- UI helpers ---------- */
+const st=$('#stage'),wd=$('#world');
+function modal(h){$('#mbox').innerHTML=h;$('#modal').hidden=false}
+function ask(t,v,cb){mcb=()=>{const x=$('#ai').value.trim();if(!x)return;$('#modal').hidden=true;cb(x)};modal(`<h3>${t}</h3><input id="ai" maxlength="60" value="${esc(v)}"><div class="row" style="margin-top:10px"><button data-act="okM">OK</button><button class="ghost" data-act="closeM">Cancel</button></div>`);$('#ai').focus()}
+function conf(t,cb){mcb=()=>{$('#modal').hidden=true;cb()};modal(`<p>${t}</p><div class="row"><button data-act="okM">Confirm</button><button class="ghost" data-act="closeM">Cancel</button></div>`)}
+function panel(t,h){const p=$('#panel');p.hidden=false;p.innerHTML=`<div class="ph"><b>${t}</b><button class="ghost" data-act="closeP">✕</button></div><div class="pb">${h}</div>`}
+const pOpts=(sel0=[])=>[...T.people].sort((a,b)=>(a.name||'').localeCompare(b.name||'')).map(p=>`<option value="${p.id}"${sel0.includes(p.id)?' selected':''}>${esc(p.name||'Unnamed')}${p.dob?' ('+esc(p.dob)+')':''}</option>`).join('');
+const applyV=()=>wd.style.transform=`translate(${V.x}px,${V.y}px) scale(${V.k})`;
+function zoomAt(cx,cy,k){k=Math.min(2.5,Math.max(.15,k));const r=st.getBoundingClientRect(),wx=(cx-r.left-V.x)/V.k,wy=(cy-r.top-V.y)/V.k;V.k=k;V.x=cx-r.left-wx*k;V.y=cy-r.top-wy*k;applyV()}
+function bounds(){if(!T.people.length)return{x:0,y:0,w:132,h:118};const xs=T.people.map(p=>p.x),ys=T.people.map(p=>p.y),x=Math.min(...xs),y=Math.min(...ys);return{x,y,w:Math.max(...xs)+132-x,h:Math.max(...ys)+118-y}}
+function fit(){const r=st.getBoundingClientRect(),b=bounds();V.k=Math.max(.15,Math.min(1.1,(r.width-60)/b.w,(r.height-60)/b.h));V.x=(r.width-b.w*V.k)/2-b.x*V.k;V.y=(r.height-b.h*V.k)/2-b.y*V.k;applyV();persist()}
+/* ---------- rendering ---------- */
+function render(){gc=null;const g=graph(),f=new Set();
+if(focus&&g.pm.has(focus)){f.add(focus);for(const e of g.adj.get(focus)){f.add(e.to);if(/^[FMp]/.test(e.tk))for(const e2 of g.adj.get(e.to))if(/^[FMp]/.test(e2.tk))f.add(e2.to)}}
+const q=($('#q').value||'').trim().toLowerCase();
+$('#cards').innerHTML=T.people.map(p=>`<div class="card g${p.gender}${sel.has(p.id)?' sel':''}${f.has(p.id)?' fam':''}${p.id===focus?' foc':''}${q&&(p.name||'').toLowerCase().includes(q)?' hit':''}${hl.includes(p.id)?' onp':''}" data-id="${p.id}" style="left:${p.x}px;top:${p.y}px"><div class="av">${p.photo?`<img src="${esc(p.photo)}" draggable="false">`:({M:'👨',F:'👩'}[p.gender]||'🧑')}</div><div class="nm">${esc(p.name||'Unnamed')}</div><small>${esc(p.dob)}</small></div>`).join('');
+drawLines();selBar();$('#tn').textContent=T.name}
+function drawLines(){const W=132,H=118,g=graph();let s='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f9d8a"/></marker></defs>';
+for(const e of T.edges){const a=g.pm.get(e.a),b=g.pm.get(e.b);if(!a||!b)continue;
+if(e.t=='P'){const x1=a.x+W/2,y1=a.y+H,x2=b.x+W/2,y2=b.y,d=Math.max(50,Math.abs(y2-y1)/2),c={bio:'#0f9d8a',adopt:'#e8a317',step:'#a855f7'}[e.k];s+=`<path d="M${x1} ${y1}C${x1} ${y1+d} ${x2} ${y2-d} ${x2} ${y2}" fill="none" stroke="${c}" stroke-width="3" ${e.k=='adopt'?'stroke-dasharray="10 5"':e.k=='step'?'stroke-dasharray="2 6" stroke-linecap="round"':''} marker-end="url(#ar)"/>`}
+else if(e.t=='S'){const x1=a.x+W/2,y1=a.y+H/2,x2=b.x+W/2,y2=b.y+H/2;s+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#e0457b" stroke-width="3" stroke-dasharray="7 4"/><circle cx="${(x1+x2)/2}" cy="${(y1+y2)/2}" r="9" fill="#e0457b"/><text x="${(x1+x2)/2}" y="${(y1+y2)/2+4}" font-size="11" fill="#fff" text-anchor="middle">♥</text>`}
+else{const x1=a.x+W/2,y1=a.y,x2=b.x+W/2,y2=b.y;s+=`<path d="M${x1} ${y1}C${x1} ${y1-70} ${x2} ${y2-70} ${x2} ${y2}" fill="none" stroke="#3b82f6" stroke-width="3" stroke-dasharray="3 5"/>`}}
+for(let i=0;i+1<hl.length;i++){const a=g.pm.get(hl[i]),b=g.pm.get(hl[i+1]);if(a&&b)s+=`<path d="M${a.x+W/2} ${a.y+H/2}L${b.x+W/2} ${b.y+H/2}" stroke="#f59e0b" stroke-width="8" opacity=".55" stroke-linecap="round"/>`}
+$('#lines').innerHTML=s}
+function selBar(){const b=$('#seltb');if(!sel.size&&!selMode){b.hidden=true;return}b.hidden=false;b.innerHTML=`<b>${sel.size} selected</b><button data-act="selConnect" ${sel.size<2?'disabled':''}>🔗 Connect</button><button class="alt" data-act="selFind" ${sel.size<2?'disabled':''}>🔍 Find Relationship</button><button class="ghost" data-act="selCancel">Cancel</button>`}
+function toggleSel(id){sel.has(id)?sel.delete(id):sel.add(id);render()}
+function setFocus(id){focus=id;hl=[];render();personPanel(id)}
+function home(){$('#ws').hidden=true;$('#auth').hidden=true;$('#home').hidden=false;$('#who').textContent=CU||'';$('#trees').innerHTML=DB.trees.map(t=>`<div class="tc"><div><b>${esc(t.name)}</b><br><small class="mu">${t.people.length} people · ${t.edges.length} links</small></div><div class="row"><button data-act="open" data-id="${t.id}">Open</button><button class="ghost" data-act="rename" data-id="${t.id}">✎</button><button class="ghost" data-act="delTree" data-id="${t.id}">🗑</button></div></div>`).join('')||'<p class="mu" style="text-align:center">No family trees yet — create your first one!</p>'}
+function openTree(id){T=DB.trees.find(t=>t.id==id);if(!T)return;gc=null;hist=[];fut=[];sel=new Set();selMode=false;focus=null;hl=[];V=T.view||{x:60,y:60,k:1};$('#home').hidden=true;$('#ws').hidden=false;$('#panel').hidden=true;$('#q').value='';render();applyV();if(!T.view&&T.people.length)fit();DB.last=id;save()}
+/* ---------- panels ---------- */
+function personPanel(id){const p=P(id);if(!p)return;const rows=[];for(const q of T.people){if(q.id===id)continue;const ps=paths(id,q.id,1);if(ps.length){const r=term(ps[0],p,q);rows.push([ps[0].length,r.ta,r.en,q.name||'Unnamed'])}}rows.sort((a,b)=>a[0]-b[0]);
+panel(esc(p.name||'Unnamed'),`<div class="row" style="justify-content:flex-start">${p.photo?`<img class="thumb" src="${esc(p.photo)}">`:'<span style="font-size:40px">🧑</span>'}<div>${{M:'Male',F:'Female',O:'Unspecified'}[p.gender]}${p.dob?' · b. '+esc(p.dob):''}</div></div>${p.notes?`<p>📝 ${esc(p.notes)}</p>`:''}<div class="row" style="justify-content:flex-start"><button data-act="editP" data-id="${id}">✎ Edit</button><button class="ghost" data-act="selOne" data-id="${id}">Select</button><button class="ghost" data-act="delP" data-id="${id}">🗑 Delete</button></div>
+<h4>Relatives (calculated, ${rows.length})</h4>${rows.length?'<table>'+rows.slice(0,120).map(r=>`<tr><td><b>${esc(lang=='ta'?r[1]:r[2])}</b><br><small class="mu">${esc(lang=='ta'?r[2]:r[1])}</small></td><td>${esc(r[3])}</td></tr>`).join('')+'</table>':'<p class="mu">No connections yet. Use “Connect People”.</p>'}`)}
+function personModal(id){editId=id;const p=id?P(id):{};curPhoto=p.photo||'';modal(`<h3>${id?'Edit':'Add'} Person</h3><label>Full name<input id="pn" maxlength="80" value="${esc(p.name||'')}"></label><label>Profile photo<input id="pf" type="file" accept="image/*"></label><div id="pp"></div>
+<label>Gender<select id="pg"><option value="M"${p.gender=='M'?' selected':''}>Male</option><option value="F"${p.gender=='F'?' selected':''}>Female</option><option value="O"${!p.gender||p.gender=='O'?' selected':''}>Other / unspecified</option></select></label><label>Date of birth (optional)<input id="pd" type="date" value="${esc(p.dob||'')}"></label><label>Personal notes (optional)<textarea id="pt" rows="3" maxlength="1000">${esc(p.notes||'')}</textarea></label>
+<div class="row"><button data-act="savePerson">Save</button><button class="ghost" data-act="closeM">Cancel</button></div><div id="pe" class="err"></div>`);prevPhoto()}
+const prevPhoto=()=>$('#pp').innerHTML=curPhoto?`<img class="thumb" src="${esc(curPhoto)}"> <button class="ghost" data-act="rmPhoto">Remove photo</button>`:'';
+function procPhoto(f){return new Promise((res,rej)=>{if(!/^image\/(png|jpe?g|webp|gif)$/.test(f.type)||f.size>1e7)return rej('Choose a PNG, JPG, WEBP or GIF under 10 MB');const fr=new FileReader();fr.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const s=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,160,160);res(c.toDataURL('image/jpeg',.78))};i.onerror=()=>rej('Could not read that image');i.src=fr.result};fr.onerror=()=>rej('Could not read file');fr.readAsDataURL(f)})}
+function relOpts(q){return R.map((r,i)=>[r,i]).filter(([r])=>r[0].toLowerCase().includes(q)).map(([r,i])=>`<option value="${i}">${r[0]}</option>`).join('')}
+function connectPanel(A=[],B=''){if(T.people.length<2)return toast('Add at least two people first');pend=[];panel('Connect People',`<p class="mu">Choose the relationship, then “Person(s) A” <b>is/are</b> that relationship <b>of</b> Person B. Grandparents, uncles, cousins, in-laws etc. are calculated automatically from these direct links.</p>
+<input id="rq" placeholder="Search relationship…"><select id="rs" size="6">${relOpts('')}</select><label>Link type (parent/child only)<select id="rk"><option value="bio">Biological</option><option value="adopt">Adoptive</option><option value="step">Step-parent / step-child</option></select></label>
+<label>Person(s) A — select one or more<select id="ra" multiple size="6">${pOpts(A)}</select></label><label>… of Person B<select id="rb"><option value="">— choose —</option>${pOpts([B])}</select></label><button data-act="review">Review connection</button><div id="rv"></div>`);$('#rs').selectedIndex=0}
+function review(){const r=R[+$('#rs').value];if(!r)return toast('Choose a relationship');const as=[...$('#ra').selectedOptions].map(o=>o.value),b=$('#rb').value;if(!as.length||!b)return toast('Choose Person A and Person B');
+const k=$('#rk').value,saved=T.edges;T.edges=[...saved];pend=[];let h='';gc=null;
+for(const a of as){const A=P(a);let err=null,e;
+if(r[2]&&A.gender!=r[2]&&(A.gender=='M'||A.gender=='F'))err=`${nm(a)} is recorded as ${A.gender=='M'?'male':'female'} but “${r[0]}” needs ${r[2]=='M'?'male':'female'}.`;
+else{e=r[1]=='P'?{t:'P',a,b,k}:r[1]=='C'?{t:'P',a:b,b:a,k}:r[1]=='S'?{t:'S',a,b}:{t:'B',a,b,el:r[3]=='a'?a:r[3]=='b'?b:''};e.id=uid();err=validate(e);if(!err){T.edges.push(e);pend.push(e)}}
+h+=`<div class="${err?'err':'ok'}">${err?'✗ '+esc(err):'✓ '+esc(nm(a))+' — '+r[0]+' — '+esc(nm(b))+(r[1]=='P'||r[1]=='C'?' ('+KN[k]+')':'')}</div>`}
+T.edges=saved;gc=null;$('#rv').innerHTML=h+(pend.length?`<p><button data-act="confirm">✔ Confirm & save ${pend.length} connection(s)</button></p>`:'')}
+function findPanel(a,b){if(T.people.length<2)return toast('Add at least two people first');panel('Find Relationship',`<label>Person A<select id="fa">${pOpts([a])}</select></label><label>Person B<select id="fb">${pOpts([b||T.people.find(p=>p.id!=a)?.id])}</select></label><div id="fr"></div>`);runFind()}
+function runFind(){const a=$('#fa').value,b=$('#fb').value;$('#fr').innerHTML=relHTML(a,b);drawLines();render()}
+function managePanel(){const g=graph(),cn=new Set();T.edges.forEach(e=>{cn.add(e.a);cn.add(e.b)});const un=T.people.filter(p=>!cn.has(p.id)),ex=new Set(T.edges.filter(e=>e.t=='B').map(e=>e.a<e.b?e.a+'|'+e.b:e.b+'|'+e.a)),der=[...g.sib.keys()].filter(k=>!ex.has(k));
+panel('Connections',`<h4>Unconnected people (${un.length})</h4>${un.map(p=>`<button class="ghost" data-act="pick" data-id="${p.id}">${esc(p.name||'Unnamed')}</button>`).join(' ')||'<span class="mu">Everyone is connected.</span>'}<p><button data-act="con">＋ Add missing relationship</button></p>
+<h4>Recorded relationships (${T.edges.length})</h4>${T.edges.map(e=>{const l=e.t=='P'?`parent of (${KN[e.k]})`:e.t=='S'?'spouse of':'sibling of';
+return`<div class="er"><span>${esc(nm(e.a))} <b>${l}</b> ${esc(nm(e.b))}</span><span>${e.t=='P'?`<select data-ch="ekind" data-id="${e.id}">${['bio','adopt','step'].map(k=>`<option value="${k}"${e.k==k?' selected':''}>${KN[k]}</option>`).join('')}</select><button class="ghost" data-act="flip" data-id="${e.id}">⇄</button>`:e.t=='B'?`<select data-ch="eel" data-id="${e.id}"><option value="">order unknown</option><option value="${e.a}"${e.el==e.a?' selected':''}>${esc(nm(e.a))} elder</option><option value="${e.b}"${e.el==e.b?' selected':''}>${esc(nm(e.b))} elder</option></select>`:''}<button class="ghost" data-act="delE" data-id="${e.id}">🗑</button></span></div>`}).join('')||'<p class="mu">None yet.</p>'}
+<h4>Derived siblings (shared parents) (${der.length})</h4>${der.slice(0,100).map(k=>k.split('|').map(nm).map(esc).join(' ↔ ')).join('<br>')||'<span class="mu">None.</span>'}`)}
+function editEdge(id,fn){const o=T.edges.find(e=>e.id==id),n={...o};fn(n);const err=validate(n,id);if(err)return toast(err);commit(()=>Object.assign(o,n));managePanel()}
+function dictHTML(q){q=q.toLowerCase();return'<table>'+Object.values(D).filter(r=>(r[0]+r[1]+(r[2]||'')).toLowerCase().includes(q)).map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}<br><small class="mu">${esc(r[2]||'')}</small></td></tr>`).join('')+'</table>'}
+function arrange(){commit(()=>{const g=graph(),seen=new Set();let ox=0;for(const p of T.people){if(seen.has(p.id))continue;const lv=new Map([[p.id,0]]),q=[p.id];seen.add(p.id);while(q.length){const u=q.shift();for(const e of g.adj.get(u)){if(seen.has(e.to))continue;seen.add(e.to);lv.set(e.to,lv.get(u)+(/^[FMp]/.test(e.tk)?-1:/^[SDc]/.test(e.tk)?1:0));q.push(e.to)}}
+const mn=Math.min(...lv.values()),rows={};for(const[id,l]of lv)(rows[l-mn]??=[]).push(id);let w=0;for(const[l,ids]of Object.entries(rows)){ids.forEach((id,i)=>{const q=g.pm.get(id);q.x=ox+i*170;q.y=l*200});w=Math.max(w,ids.length*170)}ox+=w+90}});fit()}
+async function exportPng(){if(!T.people.length)return toast('Nothing to export');if(!window.html2canvas)return toast('Export library could not load');const b=bounds(),pad=40,w=Math.ceil(b.w+pad*2),h=Math.ceil(b.h+pad*2),ex=document.createElement('div'),c=wd.cloneNode(true);
+ex.style.cssText=`position:fixed;left:0;top:0;width:${w}px;height:${h}px;overflow:hidden;z-index:-1;background:${getComputedStyle(document.documentElement).getPropertyValue('--bg')}`;c.removeAttribute('id');c.style.transform=`translate(${pad-b.x}px,${pad-b.y}px)`;ex.appendChild(c);document.body.appendChild(ex);
+try{const cv=await html2canvas(ex,{width:w,height:h,scale:2,backgroundColor:null}),u=cv.toDataURL('image/png');modal(`<h3>Family tree image</h3><p class="mu">Right-click / long-press the image to save it.</p><img src="${u}" style="max-width:100%;border:1px solid var(--bd)"><div class="row"><a href="${u}" download="${esc(T.name)}.png"><button>Download PNG</button></a><button class="ghost" data-act="closeM">Close</button></div>`)}catch(e){toast('Export failed')}ex.remove()}
+/* ---------- actions ---------- */
+const act={authGo,authSw(){authMode(am=='login'?'reg':'login')},logout(){try{sessionStorage.removeItem('fami_s');localStorage.removeItem('fami_s')}catch(e){}T=null;DB={trees:[]};showAuth()},backup,restore,doRestore,cpbk(){const x=$('#bk');x.select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Select the text and copy it manually')}},newTree(){ask('Name your family tree','',n=>{const t={id:uid(),name:n,people:[],edges:[]};DB.trees.push(t);save();openTree(t.id)})},contTree(){const t=DB.trees.find(t=>t.id==DB.last)||DB.trees[0];t?openTree(t.id):toast('Create a family tree first')},
+lang(){lang=lang=='en'?'ta':'en';applyLang();T&&!$('#ws').hidden?(focus&&personPanel(focus)):home()},open(b){openTree(b.dataset.id)},rename(b){const t=DB.trees.find(t=>t.id==b.dataset.id);ask('Rename tree',t.name,n=>{t.name=n;save();home()})},
+delTree(b){conf('Delete this family tree permanently?',()=>{DB.trees=DB.trees.filter(t=>t.id!=b.dataset.id);save();home()})},home(){persist();home()},
+add(){personModal(null)},con(){connectPanel([...sel].slice(0,-1),[...sel].at(-1)||'')},find(){const s=[...sel];findPanel(s[0]||T.people[0]?.id,s[1])},selMode(){selMode=!selMode;$('#bsel').style.outline=selMode?'3px solid var(--gd)':'';render()},man(){managePanel()},
+dic(){modal(`<h3>Tamil kinship dictionary</h3><input id="dq" placeholder="Search Tamil or English…"><div id="dl" style="max-height:55vh;overflow:auto">${dictHTML('')}</div><button class="ghost" data-act="closeM">Close</button>`)},arr(){T.people.length&&arrange()},fit(){fit()},
+undo(){if(hist.length){fut.push(snap());restore(hist.pop())}},redo(){if(fut.length){hist.push(snap());restore(fut.pop())}},zi(){const r=st.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,V.k*1.25)},zo(){const r=st.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,V.k/1.25)},exp(){exportPng()},
+closeP(){$('#panel').hidden=true;hl=[];focus=null;render()},closeM(){$('#modal').hidden=true},okM(){mcb&&mcb()},rmPhoto(){curPhoto='';prevPhoto()},
+savePerson(){const name=$('#pn').value.trim(),dob=$('#pd').value,e=$('#pe');if(!name&&!curPhoto)return e.textContent='Enter a name or add a photo.';if(dob&&dob>new Date().toISOString().slice(0,10))return e.textContent='Date of birth cannot be in the future.';
+const d={name,photo:curPhoto,gender:$('#pg').value,dob,notes:$('#pt').value.trim()};$('#modal').hidden=true;
+if(editId){commit(()=>Object.assign(P(editId),d))}else{const r=st.getBoundingClientRect(),n=T.people.length%8;commit(()=>T.people.push({id:uid(),...d,x:Math.round((r.width/2-V.x)/V.k-66+n*24),y:Math.round((r.height/2-V.y)/V.k-59+n*24)}))}},
+editP(b){personModal(b.dataset.id)},delP(b){const id=b.dataset.id;conf(`Delete ${esc(nm(id))} and all their connections?`,()=>{focus=null;sel.delete(id);$('#panel').hidden=true;commit(()=>{T.people=T.people.filter(p=>p.id!=id);T.edges=T.edges.filter(e=>e.a!=id&&e.b!=id)})})},
+selOne(b){sel.add(b.dataset.id);render()},review,confirm(){const n=pend.length;commit(()=>T.edges.push(...pend));pend=[];sel=new Set();selMode=false;render();$('#ra').selectedIndex=-1;$('#rv').innerHTML=`<p class="ok">✔ Saved ${n} connection(s). Lines are drawn — add more or close the panel.</p>`},
+selConnect(){act.con()},selFind(){act.find()},selCancel(){sel=new Set();selMode=false;$('#bsel').style.outline='';hl=[];render()},pick(b){sel.add(b.dataset.id);render();toast('Selected — pick another then Connect')},
+flip(b){editEdge(b.dataset.id,n=>[n.a,n.b]=[n.b,n.a])},delE(b){conf('Delete this connection? Derived relationships will be recalculated.',()=>{commit(()=>T.edges=T.edges.filter(e=>e.id!=b.dataset.id));managePanel()})}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&act[b.dataset.act])act[b.dataset.act](b)});
+document.addEventListener('input',e=>{const i=e.target.id;if(i=='rq')$('#rs').innerHTML=relOpts(e.target.value.toLowerCase());else if(i=='dq')$('#dl').innerHTML=dictHTML(e.target.value);else if(i=='q')render()});
+document.addEventListener('change',async e=>{const t=e.target,i=t.id;if(i=='pf'&&t.files[0]){try{curPhoto=await procPhoto(t.files[0]);prevPhoto()}catch(x){$('#pe').textContent=x}}else if(i=='rf'&&t.files[0]){const fr=new FileReader();fr.onload=()=>$('#rt').value=fr.result;fr.readAsText(t.files[0])}else if(i=='fa'||i=='fb')runFind();else if(t.dataset.ch=='ekind')editEdge(t.dataset.id,n=>n.k=t.value);else if(t.dataset.ch=='eel')editEdge(t.dataset.id,n=>n.el=t.value)});
+$('#q').addEventListener('keydown',e=>{if(e.key=='Enter'){const q=e.target.value.trim().toLowerCase(),p=q&&T.people.find(p=>(p.name||'').toLowerCase().includes(q)),r=st.getBoundingClientRect();if(p){V.x=r.width/2-(p.x+66)*V.k;V.y=r.height/2-(p.y+59)*V.k;applyV()}}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&$('#ws').hidden==false){if(e.key=='z'){e.preventDefault();act.undo()}if(e.key=='y'){e.preventDefault();act.redo()}}});
+/* ---------- pointer interaction: pan, zoom, drag, long-press select ---------- */
+let ptrs=new Map(),drag=null,pan=null,lp=0,pinch=null;
+st.addEventListener('contextmenu',e=>e.preventDefault());st.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,V.k*(e.deltaY<0?1.12:1/1.12))},{passive:false});
+st.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});try{st.setPointerCapture(e.pointerId)}catch(x){}
+if(ptrs.size==2){drag=null;pan=null;clearTimeout(lp);const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,k:V.k};return}
+const c=e.target.closest('.card');if(c){const id=c.dataset.id;drag={id,sx:e.clientX,sy:e.clientY,orig:new Map(),moved:false,long:false};(sel.has(id)?[...sel]:[id]).forEach(i=>{const p=P(i);drag.orig.set(i,[p.x,p.y])});
+lp=setTimeout(()=>{if(drag&&!drag.moved){drag.long=true;toggleSel(id);navigator.vibrate&&navigator.vibrate(30)}},450)}else pan={sx:e.clientX,sy:e.clientY,x:V.x,y:V.y,moved:false}});
+st.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(pinch&&ptrs.size==2){const[a,b]=[...ptrs.values()];zoomAt((a.x+b.x)/2,(a.y+b.y)/2,pinch.k*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d);return}
+if(drag&&!drag.long){const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(!drag.moved){if(Math.hypot(dx,dy)<6)return;hist.push(snap());fut=[];drag.moved=true;clearTimeout(lp)}
+for(const[i,[ox,oy]]of drag.orig){const p=P(i),el=document.querySelector(`.card[data-id="${i}"]`);p.x=Math.round(ox+dx/V.k);p.y=Math.round(oy+dy/V.k);if(el){el.style.left=p.x+'px';el.style.top=p.y+'px'}}drawLines()}
+else if(pan){const dx=e.clientX-pan.sx,dy=e.clientY-pan.sy;if(!pan.moved&&Math.hypot(dx,dy)<4)return;pan.moved=true;V.x=pan.x+dx;V.y=pan.y+dy;applyV()}});
+const endP=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);clearTimeout(lp);if(ptrs.size<2)pinch=null;if(ptrs.size)return;
+if(drag){if(drag.moved)persist();else if(!drag.long&&e.type=='pointerup'){(sel.size||selMode||e.shiftKey||e.ctrlKey||e.metaKey)?toggleSel(drag.id):setFocus(drag.id)}drag=null}
+else if(pan){if(!pan.moved&&focus){focus=null;hl=[];render()}else persist();pan=null}};
+st.addEventListener('pointerup',endP);st.addEventListener('pointercancel',endP);
+let am='login',fails=0,ACC={};try{ACC=JSON.parse(localStorage.fami_acc||'{}')}catch(e){}
+async function hp(pw,salt){const en=new TextEncoder(),k=await crypto.subtle.importKey('raw',en.encode(pw),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:en.encode(salt),iterations:150000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function authMode(m){am=m;const r=m=='reg';$('#at').textContent=r?'Create account':'Sign in';$('#ab').textContent=r?'Create account':'Sign in';$('#as').textContent=r?'I already have an account':'New here? Create account';$('#al2').hidden=!r;$('#ae').textContent='';$('#ap').autocomplete=r?'new-password':'current-password'}
+function showAuth(){CU=null;$('#home').hidden=true;$('#ws').hidden=true;$('#auth').hidden=false;$('#ap').value=$('#ap2').value='';authMode('login')}
+function enter(u,keep){CU=u;try{sessionStorage.fami_s=u;keep?localStorage.fami_s=u:localStorage.removeItem('fami_s')}catch(e){}try{DB=norm(JSON.parse(localStorage[sk()]||'{"trees":[]}'))}catch(e){DB={trees:[]}}T=null;home()}
+async function authGo(){const u=$('#au').value.trim().toLowerCase(),p=$('#ap').value,e=$('#ae');e.textContent='';if(!/^[a-z0-9._-]{3,30}$/.test(u))return e.textContent='ID must be 3–30 characters: letters, numbers, . _ -';if(p.length<6)return e.textContent='Password must be at least 6 characters.';
+const keep=$('#ak').checked;try{if(am=='reg'){if(ACC[u])return e.textContent='That ID is already taken on this device.';if(p!==$('#ap2').value)return e.textContent='Passwords do not match.';const first=!Object.keys(ACC).length,salt=uid()+uid();ACC[u]={salt,hash:await hp(p,salt)};try{localStorage.fami_acc=JSON.stringify(ACC);if(first&&localStorage.fami1)localStorage['fami_d_'+u]=localStorage.fami1}catch(x){return e.textContent='Could not save the account (storage blocked).'}enter(u,keep)}
+else{const a=ACC[u],h=await hp(p,a?a.salt:'x');if(a&&h===a.hash){fails=0;enter(u,keep)}else{fails++;await new Promise(r=>setTimeout(r,Math.min(fails,5)*800));e.textContent='Wrong ID or password.'}}}catch(x){e.textContent='Sign-in is not available in this browser.'}}
+function backup(){modal(`<h3>Backup</h3><p class="mu">Copy this text and keep it safe (a note, or send it to yourself). On another device, sign in and choose Restore.</p><textarea id="bk" rows="8" readonly>${esc(JSON.stringify({fami:1,trees:DB.trees}))}</textarea><div class="row" style="margin-top:8px"><button data-act="cpbk">Copy</button><button class="ghost" data-act="closeM">Close</button></div>`)}
+function restore(){modal(`<h3>Restore</h3><p class="mu">Paste backup text or choose a saved file. Trees with the same id are replaced; others are added.</p><textarea id="rt" rows="6"></textarea><label>Or choose a file<input id="rf" type="file"></label><div class="row"><button data-act="doRestore">Restore</button><button class="ghost" data-act="closeM">Cancel</button></div><div id="re" class="err"></div>`)}
+function doRestore(){try{const d=JSON.parse($('#rt').value);if(!d||d.fami!==1||!Array.isArray(d.trees))throw 0;const n=norm({trees:d.trees}).trees;n.forEach(t=>{const i=DB.trees.findIndex(x=>x.id==t.id);i<0?DB.trees.push(t):DB.trees[i]=t});save();$('#modal').hidden=true;home();toast('Restored '+n.length+' tree(s)')}catch(x){$('#re').textContent='That is not a valid FAMI backup.'}}
+['au','ap','ap2'].forEach(i=>$('#'+i).addEventListener('keydown',e=>{if(e.key=='Enter')authGo()}));
+function boot(){let u=null,k=false;try{u=sessionStorage.fami_s||localStorage.fami_s;k=!!localStorage.fami_s}catch(e){}u&&ACC[u]?enter(u,k):showAuth()}
+/* ===== v2: Tamil dictionary DB + advanced engine + redesigned selection UI (extends existing app) ===== */
+Object.assign(EW,{B:'Brother’s',Z:'Sister’s',b:'Sibling’s'});
+const tk=c=>c.replace(/@.*/,'').match(/[FMSDHWpcs]|[BZb][ey?]?/g)||[],nz=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const TC={},TV={},TS={};
+'க k|ங ṅ|ச c|ஞ ñ|ட ṭ|ண ṇ|த t|ந n|ப p|ம m|ய y|ர r|ல l|வ v|ழ ḻ|ள ḷ|ற ṟ|ன ṉ|ஜ j|ஷ ṣ|ஸ s|ஹ h'.split('|').forEach(x=>{const[a,b]=x.split(' ');TC[a]=b});
+'அ a|ஆ ā|இ i|ஈ ī|உ u|ஊ ū|எ e|ஏ ē|ஐ ai|ஒ o|ஓ ō|ஔ au'.split('|').forEach(x=>{const[a,b]=x.split(' ');TV[a]=b});
+'ா ā|ி i|ீ ī|ு u|ூ ū|ெ e|ே ē|ை ai|ொ o|ோ ō|ௌ au'.split('|').forEach(x=>{const[a,b]=x.split(' ');TS[a]=b});
+function tr(s){let o='';const a=[...s];for(let i=0;i<a.length;i++){const c=a[i],n=a[i+1];if(TC[c]){o+=TC[c];if(n=='்')i++;else if(TS[n]){o+=TS[n];i++}else o+='a'}else o+=TV[c]??c}return o}
+const CATN={imm:['Immediate family','நெருங்கிய உறவு'],pat:['Paternal','தந்தை வழி'],mat:['Maternal','தாய் வழி'],mar:['Marriage','திருமண உறவு'],gp:['Grandparents & descendants','முன்னோர் / வழித்தோன்றல்'],cus:['Cousins','உடன்பிறந்தோர் வழி உறவு'],ext:['Extended family','விரிந்த உறவு'],ado:['Adoptive / step / half','தத்து / மாற்று / ஒருபாதி உறவு']};
+const BR={F:'Paternal (தந்தை வழி)',M:'Maternal (தாய் வழி)',H:'Marriage (திருமண வழி)',W:'Marriage (திருமண வழி)',s:'Marriage (திருமண வழி)',S:'Descendant line (வழித்தோன்றல்)',D:'Descendant line (வழித்தோன்றல்)',c:'Descendant line (வழித்தோன்றல்)',B:'Sibling branch (உடன்பிறந்தோர்)',Z:'Sibling branch (உடன்பிறந்தோர்)',b:'Sibling branch (உடன்பிறந்தோர்)',p:'Parents (பெற்றோர்)'};
+const bdg=c=>`<span class="bd c-${c}">${CATN[c][+(lang=='ta')]}</span>`;
+function catOf(c,ks=[]){if(c.includes('@')||ks.some(k=>['adopt','step','stepsib','half'].includes(k)))return'ado';const cs=c.replace(/[ey?]/g,'');if(/[HWs]/.test(cs))return'mar';if(/^[FMp]+$/.test(cs)||/^[SDc]+$/.test(cs))return cs.length>1?'gp':'imm';if(/^[FMp]+[BZb][SDc]+$/.test(cs))return'cus';if(/^[BZb]/.test(cs))return cs.length<3?'imm':'ext';return cs[0]=='F'?'pat':cs[0]=='M'?'mat':'ext'}
+/* --- dictionary database: ta|en|codes|alternatives|calling term|extra(k=v;...) ; codes = engine path codes --- */
+const RAW=`அப்பா|Father|F|தந்தை, அப்பன்
+தந்தை|Father (formal)|F
+அம்மா|Mother|M|தாய், அன்னை
+தாய்|Mother (formal)|M
+மகன்|Son|S|புதல்வன்
+மகள்|Daughter|D|புதல்வி
+கணவன்|Husband|H|கணவர்
+மனைவி|Wife|W|துணைவி
+அண்ணன்|Elder brother|Be|அண்ணா
+தம்பி|Younger brother|By
+அக்கா|Elder sister|Ze|அக்காள்
+தங்கை|Younger sister|Zy|தங்கச்சி
+சகோதரன்|Brother|B?||அண்ணன் / தம்பி
+சகோதரி|Sister|Z?||அக்கா / தங்கை
+பெற்றோர்|Parents|p
+உடன்பிறந்தோர்|Siblings|b? be by
+தந்தைவழித் தாத்தா|Paternal grandfather|FF|ஐயா, அப்பப்பா|தாத்தா
+தந்தைவழிப் பாட்டி|Paternal grandmother|FM|ஆச்சி, அப்பத்தா|பாட்டி
+தாய்வழித் தாத்தா|Maternal grandfather|MF|அம்மாவின் அப்பா|தாத்தா
+தாய்வழிப் பாட்டி|Maternal grandmother|MM|ஆயா, அம்மாச்சி|பாட்டி
+தாத்தா|Grandfather|FF MF
+பாட்டி|Grandmother|FM MM
+பூட்டன்|Great-grandfather (regional usage)|^3F|கொள்ளுத் தாத்தா|பூட்டன் / தாத்தா|reg=Usage varies by region
+பூட்டி|Great-grandmother (regional usage)|^3M|கொள்ளுப் பாட்டி|பூட்டி / பாட்டி|reg=Usage varies by region
+கொள்ளுத்தாத்தா|Great-great-grandfather (usage varies)|^4F|எள்ளுத் தாத்தா|தாத்தா|reg=Usage varies by region
+கொள்ளுப்பாட்டி|Great-great-grandmother (usage varies)|^4M|எள்ளுப் பாட்டி|பாட்டி|reg=Usage varies by region
+பெரியப்பா|Father’s elder brother|FBe|பெரிய அப்பா
+சித்தப்பா|Father’s younger brother|FBy|சித்தாப்பா, சின்னப்பா, சித்தையா
+பெரியம்மா|Father’s elder brother’s wife|FBeW||பெரியம்மா|reg=Commonly used
+சித்தி|Father’s younger brother’s wife|FByW|சின்னம்மா|சித்தி|reg=Commonly used
+அத்தை|Father’s sister|FZ|அத்தாச்சி
+மாமா|Father’s sister’s husband|FZH|அத்தான்|மாமா|reg=Usage varies
+அத்தான்|Father’s sister’s husband (usage varies)|FZH
+அத்தை மகன்|Father’s sister’s son|FZS|மச்சான், அத்தான்
+அத்தை மகள்|Father’s sister’s daughter|FZD|மச்சினி, அத்தாச்சி
+பெரியப்பா மகன்|Father’s elder brother’s son|FBeS||அண்ணன் / தம்பி|ag=அண்ணன்,தம்பி
+பெரியப்பா மகள்|Father’s elder brother’s daughter|FBeD||அக்கா / தங்கை|ag=அக்கா,தங்கை
+சித்தப்பா மகன்|Father’s younger brother’s son|FByS||அண்ணன் / தம்பி|ag=அண்ணன்,தம்பி
+சித்தப்பா மகள்|Father’s younger brother’s daughter|FByD||அக்கா / தங்கை|ag=அக்கா,தங்கை
+தாய்மாமன்|Mother’s brother|MB|மாமா, மாமன்|மாமா
+மாமா|Maternal uncle|MB
+மாமி|Maternal uncle’s wife|MBW|அத்தை|மாமி
+பெரியம்மா|Mother’s elder sister|MZe|பெரிய அம்மா|பெரியம்மா|reg=Commonly used
+சின்னம்மா|Mother’s younger sister|MZy|சித்தி|சின்னம்மா|reg=Commonly used
+சித்தி|Mother’s younger sister|MZy
+மாமன் மகன்|Mother’s brother’s son|MBS|மச்சான், அத்தான்
+மாமன் மகள்|Mother’s brother’s daughter|MBD|மச்சினி
+பெரியம்மா மகன்|Mother’s elder sister’s son|MZeS||அண்ணன் / தம்பி|ag=அண்ணன்,தம்பி
+பெரியம்மா மகள்|Mother’s elder sister’s daughter|MZeD||அக்கா / தங்கை|ag=அக்கா,தங்கை
+சித்தி மகன்|Mother’s younger sister’s son|MZyS||அண்ணன் / தம்பி|ag=அண்ணன்,தம்பி
+சித்தி மகள்|Mother’s younger sister’s daughter|MZyD||அக்கா / தங்கை|ag=அக்கா,தங்கை
+மாமனார்|Father-in-law|HF WF
+மாமியார்|Mother-in-law|HM WM
+மருமகன்|Son-in-law|DH
+மருமகள்|Daughter-in-law|SW
+நாத்தனார்|Husband’s sister|HZ
+கொழுந்தனார்|Husband’s younger brother|HBy|கொழுந்தன்
+மைத்துனன்|Wife’s brother (brother-in-law)|WB|மச்சான்
+மைத்துனி|Wife’s sister (sister-in-law)|WZ|மச்சினி, கொழுந்தியாள்
+ஓரகத்தி|Co-sister (husband’s brother’s wife)|HBW|ஒரகத்தி
+சம்பந்தி|Parent of son-in-law or daughter-in-law|SWF SWM DHF DHM
+சகலை|Co-brother (wife’s sister’s husband)|WZH||சகலை|reg=Regional usage
+பேரன்|Grandson|SS DS
+பேத்தி|Granddaughter|SD DD
+கொள்ளுப்பேரன்|Great-grandson|_3S
+கொள்ளுப்பேத்தி|Great-granddaughter|_3D
+எள்ளுப்பேரன்|Great-great-grandson (usage varies)|_4S|||reg=Usage varies by region
+எள்ளுப்பேத்தி|Great-great-granddaughter (usage varies)|_4D|||reg=Usage varies by region
+வளர்ப்புத் தந்தை|Adoptive father|F@a|தத்தெடுத்த தந்தை
+வளர்ப்புத் தாய்|Adoptive mother|M@a|தத்தெடுத்த தாய்
+தத்து மகன்|Adopted son|S@a
+தத்து மகள்|Adopted daughter|D@a
+மாற்றாந்தந்தை|Step-father|F@s
+மாற்றாந்தாய்|Step-mother|M@s|சித்தி (commonly used)
+!துணையின் மகன்|Step-son (spouse’s son)|S@s
+!துணையின் மகள்|Step-daughter (spouse’s daughter)|D@s
+!பெற்றோரில் ஒருவர் மட்டும் பொதுவான சகோதரன்|Half-brother|B?@h
+!பெற்றோரில் ஒருவர் மட்டும் பொதுவான சகோதரி|Half-sister|Z?@h
+!பெற்றோரின் மறுமணத்தால் வந்த சகோதரன்|Step-brother|B?@x
+!பெற்றோரின் மறுமணத்தால் வந்த சகோதரி|Step-sister|Z?@x`;
+const ex=c=>{const m=c.match(/^([\^_])(\d)([A-Z])$/);if(!m)return[c];let r=[''];for(let i=1;i<+m[2];i++)r=r.flatMap(x=>[...(m[1]=='^'?'FM':'SD')].map(y=>x+y));return r.map(x=>x+m[3])};
+const DX=RAW.split('\n').map(l=>{const f=l.split('|'),o={};(f[5]||'').split(';').forEach(kv=>{const i=kv.indexOf('=');if(i>0)o[kv.slice(0,i)]=kv.slice(i+1)});const ta=f[0].replace(/^!/,'');
+return{ta,desc:f[0][0]=='!',en:f[1],codes:(f[2]||'').split(' ').filter(Boolean).flatMap(ex),alts:f[3]?f[3].split(/,\s*/):[],call:f[4]||'',ag:o.ag?o.ag.split(','):null,reg:o.reg||'',def:o.def||'',cat:o.cat||'',tr:tr(ta)}});
+[['முன்னோர்','Ancestors','All the earlier generations of your family line.'],['மூதாதையர்','Forefathers','Very distant ancestors, often the founders of a family line.'],['சந்ததி','Descendants','Children, grandchildren and every later generation.'],['வாரிசு','Heir','A descendant who inherits the family name or property.'],['வழித்தோன்றல்','Descendant','A person who comes from a particular ancestor’s line.'],['தலைமுறை','Generation','One step in a line of descent, e.g. the parents’ generation.']].forEach(([ta,en,def])=>DX.push({ta,en,codes:[],alts:[],call:'',ag:null,reg:'',def,cat:'gp',tr:tr(ta),desc:false}));
+const DXI={};DX.forEach(e=>e.codes.forEach(c=>{const m=DXI[c];if(!m)DXI[c]={...e,alts:[...e.alts]};else if(m.ta!==e.ta&&!m.alts.includes(e.ta))m.alts.push(e.ta)}));
+Object.entries(D).forEach(([k,v])=>{if(!DXI[k]){const e={ta:v[0],en:v[1],codes:[k],alts:v[2]?[v[2]]:[],call:'',ag:v[3]||null,reg:'',def:'',cat:'',tr:tr(v[0]),desc:false};DX.push(e);DXI[k]=e}});
+DX.forEach(e=>{const c=e.codes[0],t=c?tk(c):[];e.cat=e.cat||(c?catOf(c):'ext');e.br=t.length>1?(t[0]=='F'?'pat':t[0]=='M'?'mat':''):''});
+/* --- engine --- */
+const GN={F:'அப்பாவின்',M:'அம்மாவின்',S:'மகனின்',D:'மகளின்',H:'கணவரின்',W:'மனைவியின்',Be:'அண்ணனின்',By:'தம்பியின்',Ze:'அக்காவின்',Zy:'தங்கையின்','B?':'சகோதரனின்','Z?':'சகோதரியின்',p:'பெற்றோரின்',c:'பிள்ளையின்',s:'துணையின்',be:'மூத்த உடன்பிறப்பின்',by:'இளைய உடன்பிறப்பின்','b?':'உடன்பிறப்பின்'};
+const gchain=p=>p.map((s,i)=>(i<p.length-1?GN:TA)[s.tk]).join(' ');
+function graph(){if(gc)return gc;const pm=new Map(T.people.map(p=>[p.id,p])),adj=new Map(T.people.map(p=>[p.id,[]])),kids=new Map(),stk=new Map(),np=new Map(),sib=new Map(),sk={},sp=[],cnt=new Map(),
+gt=(p,m,f,o)=>p.gender=='M'?m:p.gender=='F'?f:o,key=(x,y)=>x<y?x+'|'+y:y+'|'+x,push=(m,k,v)=>{if(!m.has(k))m.set(k,[]);m.get(k).push(v)},add=(x,y,k,el)=>{const q=key(x,y);if(!sib.has(q)){sib.set(q,el||'');sk[q]=k}};
+for(const e of T.edges){const a=pm.get(e.a),b=pm.get(e.b);if(!a||!b)continue;
+if(e.t=='P'){adj.get(e.b).push({to:e.a,tk:gt(a,'F','M','p'),k:e.k});adj.get(e.a).push({to:e.b,tk:gt(b,'S','D','c'),k:e.k});if(e.k=='step')push(stk,e.a,e.b);else{push(kids,e.a,e.b);push(np,e.b,e.a)}}
+else if(e.t=='S'){adj.get(e.a).push({to:e.b,tk:gt(b,'H','W','s')});adj.get(e.b).push({to:e.a,tk:gt(a,'H','W','s')});sp.push([e.a,e.b])}
+else add(e.a,e.b,'sib',e.el)}
+for(const ch of kids.values())for(let i=0;i<ch.length;i++)for(let j=i+1;j<ch.length;j++){const q=key(ch[i],ch[j]);cnt.set(q,(cnt.get(q)||0)+1)}
+for(const[q,n]of cnt){const[x,y]=q.split('|');add(x,y,n==1&&(np.get(x)||[]).length>1&&(np.get(y)||[]).length>1?'half':'sib')}
+const ak=u=>[...(kids.get(u)||[]),...(stk.get(u)||[])];
+for(const[u,v]of sp){const A=ak(u),B=ak(v);for(const x of A)if(!B.includes(x))for(const y of B)if(!A.includes(y)&&x!==y)add(x,y,'stepsib')}
+for(const[q,el]of sib){const[u,v]=q.split('|'),U=pm.get(u),W=pm.get(v);if(!U||!W)continue;const eld=(U.dob&&W.dob&&U.dob!==W.dob)?(U.dob<W.dob?u:v):el,
+f=(Y,x,y)=>gt(Y,'B','Z','b')+(eld===y?'e':eld===x?'y':'?');adj.get(u).push({to:v,tk:f(W,u,v),k:sk[q]});adj.get(v).push({to:u,tk:f(U,v,u),k:sk[q]})}
+return gc={pm,adj,sib}}
+function allPaths(a,b,cap=12){const g=graph(),sp=paths(a,b,1);if(!sp.length)return[];const L=Math.min(sp[0].length+2,8),out=[],seen=new Set([a]);let n=0;
+(function dfs(u,acc){if(out.length>=cap||n++>40000)return;if(u===b){out.push(acc);return}if(acc.length>=L)return;const last=acc[acc.length-1];
+for(const e of g.adj.get(u)){if(seen.has(e.to))continue;if(last&&((/^[FMp]/.test(last.tk)&&/^[SDc]/.test(e.tk))||(/^[SDc]/.test(last.tk)&&/^[FMp]/.test(e.tk))))continue;seen.add(e.to);dfs(e.to,[...acc,{from:u,...e}]);seen.delete(e.to)}})(a,[]);
+return out.sort((x,y)=>x.length-y.length)}
+function callRule(g,B,A){const m=B.gender=='M',f=B.gender=='F',o=agecmp(A,B);
+if(g<=-2)return m?['தாத்தா','ஐயா (some regions)']:f?['பாட்டி','ஆச்சி (some regions)']:['தாத்தா / பாட்டி'];
+if(g==-1)return m?['மாமா','சித்தப்பா / பெரியப்பா (by family custom)']:f?['அத்தை','சித்தி / பெரியம்மா (by family custom)']:['பெயர் சொல்லி அழைக்கலாம்'];
+if(g==0)return o>0?[m?'அண்ணன்':f?'அக்கா':'அண்ணன் / அக்கா']:o<0?[m?'தம்பி':f?'தங்கை':'தம்பி / தங்கை']:['பெயர் சொல்லி அழைக்கலாம்',m?'அண்ணன் / தம்பி (by age)':f?'அக்கா / தங்கை (by age)':''].filter(Boolean);
+return['பெயர் சொல்லி அழைக்கலாம்',m?'தம்பி / மகன் முறை':f?'தங்கை / மகள் முறை':''].filter(Boolean)}
+function term(p,A,B){const c=p.map(s=>s.tk).join(''),cs=c.replace(/[ey?]/g,''),k=p.length==1?p[0].k:'',sx={adopt:'a',step:'s',half:'h',stepsib:'x'}[k];
+let x=sx&&(DXI[c.replace(/[ey]/,'?')+'@'+sx]||DXI[cs+'@'+sx]||DXI[c+'@'+sx]);if(!x){x=DXI[c]||DXI[cs];if(!x){const d=gen(c,cs);if(d)x={ta:d[0],en:d[1],alts:[],reg:'',call:'',ag:null,gx:1,desc:!/^[FMSD]+$/.test(c)}}}
+const g=p.reduce((n,s)=>n+(/^[FMp]/.test(s.tk)?-1:/^[SDc]/.test(s.tk)?1:0),0),ks=p.map(s=>s.k),sp=/[HWs]/.test(cs),ad=ks.some(q=>['adopt','step','stepsib'].includes(q));let calls;
+if(sx=='h'||sx=='x')calls=[DXI[c]?DXI[c].ta:'பெயர் சொல்லி அழைக்கலாம்'];else if(x&&x.ag){const o=agecmp(A,B);calls=[o>0?x.ag[0]:o<0?x.ag[1]:x.ag[0]+' / '+x.ag[1]]}else if(x&&!x.gx&&!x.desc)calls=[x.call||x.ta];else calls=callRule(g,B,A);
+return{ta:x?x.ta:gchain(p),en:x?x.en:lit(p),exact:!!x&&!x.desc,alts:x?x.alts:[],reg:x?x.reg:'',lit:lit(p),p,code:c,g,calls,cat:catOf(c,ks),blood:!sp&&!ad,
+cls:ad?'Adoptive / step-family':sp?'Marriage-based (in-law) relationship':ks.includes('half')?'Blood relative (half)':'Blood relative'}}
+const calc=(a,b)=>{const ps=allPaths(a,b),l=ps.length?ps:paths(a,b);return l.length?l.map(p=>term(p,P(a),P(b))):null};
+function pathHTML(X,p){return`<div class="chain"><span class="bd">${esc(X.name||'Unnamed')}</span>`+p.map(s=>` → <span class="bd">${esc(nm(s.to))}</span> <i>(${lab(s)})</i>`).join('')+'</div>'}
+function agetxt(X,Y){if(X.dob&&Y.dob){const y=Math.abs(new Date(X.dob)-new Date(Y.dob))/31557600000;if(isNaN(y))return'Date of birth invalid';return X.dob==Y.dob?'Same birth date':`${esc(Y.name||'Unnamed')} is ${Y.dob<X.dob?'older':'younger'} by about ${Math.round(y)} year(s)`}return'Unknown — date of birth missing'}
+function card(X,Y,rs){const nx=esc(X.name||'Unnamed'),ny=esc(Y.name||'Unnamed'),m=rs[0],u=new Set(rs.map(r=>r.ta+'|'+r.en)),g=m.g;
+return`<section class="res c-${m.cat}"><small class="mu">${ny} is ${nx}’s…</small><span class="tam">${esc(m.ta)}</span><div class="enn">${esc(m.en)}</div><div>${bdg(m.cat)}<span class="bd">${esc(m.cls)}</span><span class="bd">${m.exact?'Traditional term':'Descriptive form'}</span></div>
+${u.size>1?`<p class="warn">⚠ ${rs.length} connections give different relationships. Every path is listed below — please verify the tree.</p>`:''}
+<div class="facts"><div><small>Common calling term</small><b>${esc(m.calls[0])}</b>${m.calls.length>1?'<br>'+esc(m.calls.slice(1).join(' · ')):''}</div><div><small>Generation</small>${g==0?'Same generation':`${ny} is ${Math.abs(g)} generation${Math.abs(g)>1?'s':''} ${g<0?'older':'younger'}`}</div><div><small>Age comparison</small>${agetxt(X,Y)}</div><div><small>Family branch</small>${BR[m.p[0].tk[0]]||'Direct'}</div></div>
+${m.alts.length?`<div>Other Tamil terms: <b>${esc(m.alts.join(', '))}</b></div>`:''}${m.reg?`<div class="mu">Regional note: ${esc(m.reg)}</div>`:''}${m.exact?'':'<div class="mu">No single traditional Tamil term applies, so the relationship is shown descriptively.</div>'}
+<p>${ny} is ${nx}’s <b>${esc(m.lit.toLowerCase())}</b>. ${m.blood?'This is a blood relationship.':m.cls.startsWith('Marriage')?'This is a marriage-based relationship, not a blood relationship.':'This is an adoptive or step-family relationship.'} Age only affects the calling term, never the relationship itself.</p>
+${rs.map((r,i)=>`<details class="pt"${i?'':' open'}><summary>Path ${i+1}${i?'':' · shortest'}${u.size>1?' — '+esc(r.ta)+' · '+esc(r.en):''}</summary>${pathHTML(X,r.p)}<small class="mu">Exact: ${esc(r.lit)} · ${esc(r.cls)}</small></details>`).join('')}</section>`}
+function relHTML(a,b){if(a===b)return'<p>Same person.</p>';const r1=calc(a,b);if(!r1)return'<p class="err">Relationship cannot be determined from available connections.</p>';hl=[a,...r1[0].p.map(s=>s.to)];return card(P(a),P(b),r1)+card(P(b),P(a),calc(b,a)||r1)}
+/* --- redesigned person selection --- */
+let FA='',FB='',DF='all',DS='ta',DL='';
+const avt=p=>p.photo?`<img src="${esc(p.photo)}" alt="">`:esc((p.name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'?');
+function pcard(w){const id=w=='a'?FA:FB,p=id&&P(id);return`<div class="pk${p?' on':''}" data-act="pk" data-w="${w}" tabindex="0" role="button"><span class="avt">${p?avt(p):'＋'}</span><div style="flex:1"><small>Person ${w.toUpperCase()}</small><b>${p?esc(p.name||'Unnamed'):'Choose a person'}</b><small>${p?({M:'Male',F:'Female',O:'Unspecified'}[p.gender]||'')+(p.dob?' · b. '+esc(p.dob.slice(0,4)):''):'Tap to search'}</small></div><span>▾</span></div>`}
+function findPanel(a,b){if(T.people.length<2)return toast('Add at least two people first');FA=a||'';FB=b&&b!==a?b:'';panel('Find Relationship',`<p class="mu" style="font-size:15px">Choose two people to see how they are related, in Tamil and English.</p>${pcard('a')}<div style="text-align:center"><button class="ghost" data-act="swap2">⇅ Swap</button></div>${pcard('b')}<div id="pl" hidden></div><div id="fr"></div>`);runFind()}
+function runFind(){const fr=$('#fr');if(!fr)return;if(!FA||!FB){fr.innerHTML='<p class="mu">Select both people to calculate.</p>';return}fr.innerHTML='<div class="spin"></div>';clearTimeout(runFind.t);runFind.t=setTimeout(()=>{fr.innerHTML=relHTML(FA,FB);render()},260)}
+function fillPL(w,q){const o=w=='a'?FB:FA,qq=nz(q);$('#pli').innerHTML=T.people.filter(p=>!qq||nz(p.name).includes(qq)).slice(0,60).map(p=>{let b='';if(o&&o!==p.id){const ps=paths(o,p.id,1);if(ps.length){const r=term(ps[0],P(o),p);b=`<span class="bd c-${r.cat}">${esc(r.ta)}</span>`}}return`<div class="pi" data-act="pi" data-w="${w}" data-id="${p.id}"><span class="avt">${avt(p)}</span><b>${esc(p.name||'Unnamed')}</b>${b}</div>`}).join('')||'<p class="mu">No match.</p>'}
+/* --- dictionary UI --- */
+const DFL=[['all','All'],['pat','Paternal'],['mat','Maternal'],['mar','Marriage'],['sib','Siblings & cousins'],['gp','Grandparents & descendants'],['ado','Adoptive / step']];
+const DFp=e=>DF=='all'||(DF=='pat'?e.br=='pat'||e.cat=='pat':DF=='mat'?e.br=='mat'||e.cat=='mat':DF=='sib'?e.cat=='cus'||/^[BZb]/.test(e.codes[0]||''):e.cat==DF);
+const exPath=t=>'You → '+t.map((_,i)=>t.slice(0,i+1).map(x=>EW[x]).join(' ').replace(/’s$/,'')).join(' → ');
+function dcard(e){const c=e.codes[0]||'',t=tk(c),g=t.reduce((n,x)=>n+(/^[FMp]/.test(x)?-1:/^[SDc]/.test(x)?1:0),0),L=t.length?t[t.length-1][0]:'',cc=c.replace(/@.*/,''),
+gd=!L?'Any':'FSHB'.includes(L)?'Male':'MDWZ'.includes(L)?'Female':'Any (gender-neutral)',ty=/@a/.test(c)?'Adoptive':/@[sx]/.test(c)?'Step-family':/@h/.test(c)?'Half-sibling (by blood)':/[HWs]/.test(cc)?'Marriage-based':c?'Biological (blood)':'General term',
+r=(k,v)=>v?`<div><b>${k}:</b> ${esc(v)}</div>`:'';
+return`<details class="dc c-${e.cat}"><summary><span class="tam">${esc(e.ta)}</span><span class="en">${esc(e.en)}</span>${bdg(e.cat)}</summary><div class="db">${r('Transliteration',e.tr)}${r('Definition',e.def||(c?`The person who is your ${t.map(x=>EW[x]).join(' ').replace(/’s$/,'').toLowerCase()}.`:''))}${r('Family branch',t.length?BR[t[0][0]]:'General')}${r('Generation level',c?(g==0?'Same generation':Math.abs(g)+' generation(s) '+(g<0?'above':'below')+' you'):'Varies')}${r('Gender',gd)}${r('Age dependency',/[ey?]/.test(cc)||e.ag?'Depends on birth order / relative age':'None')}${r('Type',ty)}${r('Alternative terms',e.alts.join(', '))}${r('Regional usage',e.reg)}${r('Common calling term',e.ag?e.ag.join(' / '):e.call||(c?e.ta:''))}${r('Example path',c?exPath(t):'')}${e.desc?'<div class="mu">Descriptive form — no single traditional term.</div>':''}</div></details>`}
+function dictHTML(q){q=nz(q);const L=DX.filter(e=>DFp(e)&&(!q||nz([e.ta,e.en,e.tr,e.alts.join(' '),e.reg,e.def].join(' ')).includes(q)));L.sort((a,b)=>DS=='ta'?a.ta.localeCompare(b.ta,'ta'):a.en.localeCompare(b.en));
+const fl=e=>DS=='ta'?[...e.ta][0]:e.en[0].toUpperCase(),ls=[...new Set(L.map(fl))];if(DL&&!ls.includes(DL))DL='';
+return`<div class="chips">${ls.map(l=>`<button data-act="dlt" data-l="${esc(l)}" class="${l==DL?'on':''}">${esc(l)}</button>`).join('')}</div>`+(L.filter(e=>!DL||fl(e)==DL).map(dcard).join('')||'<p class="mu">No matching terms.</p>')+`<p class="mu">${L.length} term(s)</p>`}
+function modal(h,w){$('#mbox').className='box'+(w?' wide':'');$('#mbox').innerHTML=h;$('#modal').hidden=false}
+const refDL=()=>{$('#dl').innerHTML=dictHTML($('#dq').value);document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==DF));document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s==DS))};
+/* --- self tests (synthetic trees; user data untouched) --- */
+function runTests(){const keep=T,out=[],mk=(ns,es)=>({id:'t',name:'t',people:ns.map(([id,name,gender,dob])=>({id,name,gender,dob:dob||'',notes:'',photo:'',x:0,y:0})),edges:es.map((e,i)=>({id:'e'+i,k:'bio',el:'',...e}))}),use=t=>{T=t;gc=null},
+chk=(n,f)=>{try{const r=f();out.push([n,r===true,r===true?'':String(r)])}catch(e){out.push([n,false,e.message])}},first=(a,b)=>calc(a,b)[0];
+use(mk([['X','Mr. X','M'],['P','P','F'],['Y','Y','M'],['Z','Z','M'],['Q','Q','F']],[{t:'P',a:'X',b:'P'},{t:'S',a:'Y',b:'P'},{t:'B',a:'Z',b:'Y',el:'Z'},{t:'P',a:'Z',b:'Q'}]));
+chk('Q→X: father’s younger brother’s wife’s father (marriage-based, call தாத்தா)',()=>{const r=first('Q','X');return r.lit=='Father’s Younger Brother’s Wife’s Father'&&r.calls[0]=='தாத்தா'&&r.blood===false&&r.cls.startsWith('Marriage')||JSON.stringify([r.lit,r.calls,r.blood])});
+use(mk([['A','A','M'],['B','B','M'],['C','C','F'],['D','D','F'],['E','E','M']],[{t:'P',a:'A',b:'B'},{t:'P',a:'A',b:'C'},{t:'P',a:'B',b:'D'},{t:'P',a:'C',b:'E'}]));
+chk('Siblings derived from shared parent (B,C)',()=>first('B','C').p.length==1&&first('B','C').code[0]=='Z');
+chk('D→E cousin = அத்தை மகன்',()=>first('D','E').ta=='அத்தை மகன்'||first('D','E').ta);
+chk('D→A paternal grandfather',()=>first('D','A').ta=='தந்தைவழித் தாத்தா'||first('D','A').ta);
+chk('E→A maternal grandfather',()=>first('E','A').ta=='தாய்வழித் தாத்தா'||first('E','A').ta);
+chk('Circular parent link rejected',()=>/Circular/.test(validate({t:'P',a:'D',b:'A',k:'bio'}))||'not rejected');
+chk('Duplicate parent link rejected',()=>/Duplicate/.test(validate({t:'P',a:'A',b:'B',k:'bio'}))||'not rejected');
+use(mk([['G1','G1','M'],['G2','G2','M'],['G3','G3','M'],['G4','G4','M']],[{t:'P',a:'G1',b:'G2'},{t:'P',a:'G2',b:'G3'},{t:'P',a:'G3',b:'G4'}]));
+chk('Great-grandfather = பூட்டன்; reverse = கொள்ளுப்பேரன்',()=>first('G4','G1').ta=='பூட்டன்'&&first('G1','G4').ta=='கொள்ளுப்பேரன்'||first('G4','G1').ta);
+use(mk([['F','F','M'],['M1','M1','F'],['M2','M2','F'],['K1','K1','M'],['K2','K2','F']],[{t:'P',a:'F',b:'K1'},{t:'P',a:'M1',b:'K1'},{t:'P',a:'F',b:'K2'},{t:'P',a:'M2',b:'K2'}]));
+chk('Half-sister detected',()=>/Half/.test(first('K1','K2').en)||first('K1','K2').en);
+use(mk([['F','F','M'],['S','S','F'],['C','C','M']],[{t:'P',a:'F',b:'C'},{t:'S',a:'F',b:'S'},{t:'P',a:'S',b:'C',k:'step'}]));
+chk('Step-mother = மாற்றாந்தாய், not blood',()=>{const r=first('C','S');return r.ta=='மாற்றாந்தாய்'&&!r.blood||r.ta});
+use(mk([['G','G','M'],['H','H','M','1980-01-01'],['I','I','M','1985-01-01'],['J','J','F'],['K','K','F']],[{t:'P',a:'G',b:'H'},{t:'P',a:'G',b:'I'},{t:'P',a:'H',b:'J'},{t:'P',a:'I',b:'K'},{t:'S',a:'J',b:'K'}]));
+chk('Father’s elder brother (by DOB) = பெரியப்பா',()=>first('K','H').ta=='பெரியப்பா'||first('K','H').ta);
+chk('Cousins who are also spouses → 2 separate paths',()=>{const r=calc('J','K');return r.length>=2&&new Set(r.map(x=>x.code)).size>=2||r.map(x=>x.code).join()});
+T=keep;gc=null;modal(`<h3>Self-test: ${out.filter(o=>o[1]).length}/${out.length} passed</h3>`+out.map(o=>`<div class="${o[1]?'ok':'err'}">${o[1]?'✓':'✗'} ${esc(o[0])} ${esc(o[2])}</div>`).join('')+'<div class="row" style="margin-top:10px"><button class="ghost" data-act="closeM">Close</button></div>')}
+window.famiTests=runTests;
+Object.assign(act,{dic(){modal(`<h2 style="font-size:24px;margin:0 0 8px">📖 Tamil Relationship Dictionary</h2><input id="dq" placeholder="Search Tamil, English or transliteration (e.g. periyappa)…"><div class="chips">${DFL.map(([k,l])=>`<button data-act="df" data-f="${k}" class="${k==DF?'on':''}">${l}</button>`).join('')}</div><div class="chips"><button data-act="ds" data-s="ta" class="${DS=='ta'?'on':''}">அ–ஃ Tamil index</button><button data-act="ds" data-s="en" class="${DS=='en'?'on':''}">A–Z English index</button><button data-act="tests">🧪 Self-test</button></div><div id="dl">${dictHTML('')}</div><div class="row" style="margin-top:8px"><button class="ghost" data-act="closeM">Close</button></div>`,1)},
+df(b){DF=b.dataset.f;DL='';refDL()},ds(b){DS=b.dataset.s;DL='';refDL()},dlt(b){DL=DL==b.dataset.l?'':b.dataset.l;refDL()},tests:runTests,
+pk(b){const w=b.dataset.w,pl=$('#pl');pl.hidden=false;pl.dataset.w=w;pl.innerHTML='<input id="pq" placeholder="Search people…" autocomplete="off"><div id="pli"></div>';fillPL(w,'');$('#pq').focus()},
+pi(b){b.dataset.w=='a'?FA=b.dataset.id:FB=b.dataset.id;findPanel(FA,FB)},swap2(){findPanel(FB,FA)}});
+document.addEventListener('input',e=>{if(e.target.id=='pq')fillPL($('#pl').dataset.w,e.target.value)});
+document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.classList&&e.target.classList.contains('pk')){e.preventDefault();e.target.click()}});
+
+applyLang();boot();
+</script></body></html>
